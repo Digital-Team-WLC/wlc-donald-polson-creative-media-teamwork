@@ -282,11 +282,6 @@ button:focus-visible { z-index:1; }
 body[data-linked-team="a"] #teamB,
 body[data-linked-team="b"] #teamA { display:none; }
 body[data-linked-team] .teamOptions { grid-template-columns:1fr; }
-.scorePanel .scoreLinks { display:grid; gap:8px; margin:14px 0; }
-.scorePanel .scoreLink label { display:block; font-size:13px; font-weight:760; color:var(--soft); margin-bottom:3px; }
-.scorePanel .scoreLink > div { display:flex; gap:8px; align-items:center; }
-.scorePanel .scoreLink input { min-height:44px; padding:8px 10px; font-size:13px; }
-.scorePanel .scoreLink button { margin:0; flex:none; }
 .scorePanel .scoreResults { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .scorePanel .scoreTeam { padding:12px; min-width:0; }
 .scorePanel .scoreTeam h3 { margin-bottom:5px; }
@@ -296,6 +291,7 @@ body[data-linked-team] .teamOptions { grid-template-columns:1fr; }
   display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px;
   border-top:1px solid var(--line); padding:5px 0; font-size:13px; color:var(--soft);
 }
+.scorePanel button[hidden] { display:none; }
 .scoreStatus { color:var(--aqua); font-size:13px; font-weight:740; }
 @media(max-width:540px) {
   .scorePanel .scoreResults { grid-template-columns:1fr; }
@@ -388,16 +384,21 @@ const isScoreToken = (value) => typeof value === 'string' &&
 const board = scoreParams.get('team');
 const joinToken = scoreParams.get('join');
 const reviewFromLink = isScoreToken(scoreParams.get('review')) ? scoreParams.get('review') : null;
-const linkedTeam = ['a', 'b'].includes(board) && isScoreToken(joinToken)
+const legacyTeam = ['a', 'b'].includes(board) && isScoreToken(joinToken)
   ? { id: board, token: joinToken } : null;
-if (linkedTeam) document.body.dataset.linkedTeam = linkedTeam.id;
-const KEY = 'wlc_teamwork_studio_v1' + (linkedTeam ? ':' + linkedTeam.token : '');
+const boardSessionStorage = 'wlc_teamwork_classroom_v1';
+const previousBoard = readLocal(boardSessionStorage);
+const gameKey = (session) => 'wlc_teamwork_studio_v1' + (session ? ':' + session : '');
+let linkedTeam = legacyTeam;
+if (legacyTeam) document.body.dataset.linkedTeam = legacyTeam.id;
+let KEY = gameKey(legacyTeam?.token || previousBoard?.session);
+let choosingTeam = false;
 function blank(){return {team:'a',name:'Studio A',screen:'intro',focus:0,progress:[{placed:[],selected:null,wrong:{},points:0,notice:''},{idx:0,locked:false,answer:null,points:0},{placed:[],selected:null,wrong:{},points:0,notice:''},{idx:0,locked:false,answer:null,points:0}],done:[false,false,false,false],observer:{student:'',scenario:'The missing script',ratings:{},good:'',improve:'',would:'',notes:''},elapsed:0,runSince:null,muted:false,teacherOpen:false,started:false}};
 function getState(){try{let obj=JSON.parse(localStorage.getItem(KEY)||'{}');return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {}}catch(e){return {}}}
 let states = getState();
 let current = null;
-let screenIntroTeam = linkedTeam?.id || 'a';
-let introName = null;
+let screenIntroTeam = legacyTeam?.id || (previousBoard?.id === 'b' ? 'b' : 'a');
+let introName = states[screenIntroTeam]?.name || null;
 let soundContext;
 let modalTrigger;
 let modalOpen = false;
@@ -440,11 +441,11 @@ function escClass(){return current?.team==='b'?'B':'A'}
 function playTone(ok=true){if(!current||current.muted)return;try{soundContext=soundContext||new (window.AudioContext||window.webkitAudioContext)();let t=soundContext.currentTime;[0,1].forEach(i=>{const o=soundContext.createOscillator(),g=soundContext.createGain();o.type='sine';o.frequency.value=(ok?620:230)+(ok?i*210:i*90);o.connect(g);g.connect(soundContext.destination);g.gain.setValueAtTime(.0001,t+i*.08);g.gain.exponentialRampToValueAtTime(.045,t+i*.08+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.08+.12);o.start(t+i*.08);o.stop(t+i*.08+.13)})}catch(e){}}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,3100)}
 function confetti(){const box=$('#celebration');box.innerHTML='';for(let i=0;i<75;i++){let el=document.createElement('i');el.style.left=(Math.random()*100)+'%';el.style.background=['#40e4d0','#b69eff','#ffc279','#ffffff','#ff87a4'][i%5];el.style.animationDelay=Math.random()*.8+'s';el.style.setProperty('--sec',(3+Math.random()*2)+'s');box.appendChild(el)}setTimeout(()=>box.innerHTML='',6500)}
-function header(){return `<header class="head"><div class="brand"><div class="brandIcon">✳</div><div><div class="brandTitle">THE TEAMWORK STUDIO</div><div class="brandSub">WEST LONDON COLLEGE · ART & MEDIA</div></div></div><div class="headRight"><span class="chip facilitatorChip"><i class="dot"></i> DONALD POLSON · FACILITATOR</span>${current?`<span class="chip headTeam" title="${ESC(current.name)}">TEAM ${escClass()} · ${ESC(current.name)}</span><span class="chip countdown" id="liveClock">${clockText(timeSpent())}</span><button class="iconbtn" data-action="sound">${current.muted?'◌ SOUND OFF':'♫ SOUND ON'}</button><button class="iconbtn" data-action="fullscreen">${document.fullscreenElement ? 'EXIT FULLSCREEN' : '⛶ FULLSCREEN'}</button>${linkedTeam ? '<span class="scoreStatus" role="status" data-score-status>' + scoreStatus + '</span>'
-  : '<button class="iconbtn" data-action="switch-team">SWITCH TEAM</button>'}`:''}${!linkedTeam ? '<button class="iconbtn" data-action="teacher-scores">Teacher scores</button>' : ''}
+function header(){return `<header class="head"><div class="brand"><div class="brandIcon">✳</div><div><div class="brandTitle">THE TEAMWORK STUDIO</div><div class="brandSub">WEST LONDON COLLEGE · ART & MEDIA</div></div></div><div class="headRight"><span class="chip facilitatorChip"><i class="dot"></i> DONALD POLSON · FACILITATOR</span>${current?`<span class="chip headTeam" title="${ESC(current.name)}">TEAM ${escClass()} · ${ESC(current.name)}</span><span class="chip countdown" id="liveClock">${clockText(timeSpent())}</span><button class="iconbtn" data-action="sound">${current.muted?'◌ SOUND OFF':'♫ SOUND ON'}</button><button class="iconbtn" data-action="fullscreen">${document.fullscreenElement ? 'EXIT FULLSCREEN' : '⛶ FULLSCREEN'}</button>${linkedTeam ? '<span class="scoreStatus" role="status" data-score-status>' + scoreStatus + '</span>' : ''}
+  ${!legacyTeam ? '<button class="iconbtn" data-action="switch-team">SWITCH TEAM</button>' : ''}`:''}${!linkedTeam || savedScoreRoom()?.walkin ? '<button class="iconbtn" data-action="teacher-scores">Teacher scores</button>' : ''}
   <button class="iconbtn" data-action="help">? GUIDE</button></div></header>`}
 function footer(){return `<footer class="footer">Designed for Donald Polson · Creative Media / Talented Teamwork · Ealing Immersive Room · 2 December 2026 · WLC Digital Learning</footer>`}
-function intro(){return `<main class="intro"><div class="introText"><div class="eyebrow">CREATIVE MEDIA / TALENTED TEAMWORK</div><h1>The <span class="outlineText">Teamwork</span><br>Studio.</h1><p class="introLead">Great productions need more than talent. Can your crew lead, collaborate and solve conflict under pressure?</p><p class="introDesc">Four fast-paced, touch-first challenges for two teams on two interactive whiteboards. Match, sort, decide and earn the right to call “that's a wrap”.</p><div class="heroStats"><div class="stat"><b>04</b><small>Playable challenges</small></div><div class="stat"><b>600</b><small>Available points</small></div><div class="stat"><b>25<span style="font-size:15px">min</span></b><small>Recommended</small></div><div class="stat"><b>2×4</b><small>Students on IWBs</small></div></div><div class="teamSetup"><div class="teamSetupLabel">${linkedTeam ? 'This whiteboard is Team ' + linkedTeam.id.toUpperCase() : "Choose this whiteboard's team"}</div><div class="teamOptions"><button class="teamTile" id="teamA" data-team="a" aria-pressed="${screenIntroTeam==='a'}" data-selected="${screenIntroTeam==='a'}"><span class="logo">A</span><span>TEAM A <small style="display:block;color:#9bb9cb">IWB 1</small></span></button><button class="teamTile b" id="teamB" data-team="b" aria-pressed="${screenIntroTeam==='b'}" data-selected="${screenIntroTeam==='b'}"><span class="logo">B</span><span>TEAM B <small style="display:block;color:#9bb9cb">IWB 2</small></span></button></div><div class="setupLast"><input class="input" id="teamName" maxlength="35" aria-label="Team name" placeholder="Enter team name" value="${ESC(introName|| (screenIntroTeam==='a'?'Studio A':'Studio B'))}"><button class="btn primary" data-action="start">${states[screenIntroTeam]?.started?'CONTINUE GAME →':'START THE CHALLENGE →'}</button></div><div class="microcopy">${linkedTeam ? 'Your game is saved on this board. Your teacher can see points and mission progress.' : 'Progress is stored on this device. Use Teacher scores to share it between boards.'}</div></div></div><div class="art" aria-hidden="true"><div class="clapper"><div class="slate"></div><div class="slate-lens"></div><div class="clap-edge"></div><div class="clap-top"></div><div class="clap-pin"></div></div></div></main>`}
+function intro(){return `<main class="intro"><div class="introText"><div class="eyebrow">CREATIVE MEDIA / TALENTED TEAMWORK</div><h1>The <span class="outlineText">Teamwork</span><br>Studio.</h1><p class="introLead">Great productions need more than talent. Can your crew lead, collaborate and solve conflict under pressure?</p><p class="introDesc">Four fast-paced, touch-first challenges for two teams on two interactive whiteboards. Match, sort, decide and earn the right to call “that's a wrap”.</p><div class="heroStats"><div class="stat"><b>04</b><small>Playable challenges</small></div><div class="stat"><b>600</b><small>Available points</small></div><div class="stat"><b>25<span style="font-size:15px">min</span></b><small>Recommended</small></div><div class="stat"><b>2×4</b><small>Students on IWBs</small></div></div><div class="teamSetup"><div class="teamSetupLabel">${linkedTeam ? 'This whiteboard is Team ' + linkedTeam.id.toUpperCase() : "Choose this whiteboard's team"}</div><div class="teamOptions"><button class="teamTile" id="teamA" data-team="a" aria-pressed="${screenIntroTeam==='a'}" data-selected="${screenIntroTeam==='a'}"><span class="logo">A</span><span>TEAM A <small style="display:block;color:#9bb9cb">IWB 1</small></span></button><button class="teamTile b" id="teamB" data-team="b" aria-pressed="${screenIntroTeam==='b'}" data-selected="${screenIntroTeam==='b'}"><span class="logo">B</span><span>TEAM B <small style="display:block;color:#9bb9cb">IWB 2</small></span></button></div><div class="setupLast"><input class="input" id="teamName" maxlength="35" aria-label="Team name" placeholder="Enter team name" value="${ESC(introName|| (screenIntroTeam==='a'?'Studio A':'Studio B'))}"><button class="btn primary" data-action="start">${states[screenIntroTeam]?.started?'CONTINUE GAME →':'START THE CHALLENGE →'}</button></div><div class="microcopy">${linkedTeam ? 'Your game is saved on this board. Your teacher can see points and mission progress.' : 'Choose a team. If a teacher session is open, this board joins it automatically.'}</div></div></div><div class="art" aria-hidden="true"><div class="clapper"><div class="slate"></div><div class="slate-lens"></div><div class="clap-edge"></div><div class="clap-top"></div><div class="clap-pin"></div></div></div></main>`}
 function side(){return `<aside class="side" data-expanded="${mobileOpen}"><div class="mobileControls"><button class="iconbtn" data-action="hub">Mission control</button><button class="iconbtn" data-action="mobile-menu" aria-controls="side-content" aria-expanded="${mobileOpen}">Missions &amp; tools</button></div><div id="side-content" class="sideContent"><div class="label">YOUR PRODUCTION CREW</div><div class="who"><b>${ESC(current.name)}</b><small>IWB ${current.team==='a'?'1':'2'} · team of 4</small><small>${total()} / 600 points</small></div><div class="label">THE FOUR CHALLENGES</div><button class="navBtn ${current.screen==='hub'?'active':''}" data-action="hub"><span class="navIcon">⌂</span><span class="navText"><strong>Mission control</strong><small>Overview & scores</small></span></button>${MISSIONS.map((m,i)=>`<button class="navBtn ${current.screen==='mission'&&current.focus===i?'active':''} ${current.done[i]?'done':''}" data-action="mission" data-i="${i}" ${i>completed()&&!current.done[i]?'disabled':''}><span class="navIcon">${current.done[i]?'✓':m.tag}</span><span class="navText"><strong>${m.name}</strong><small>${m.slug} · ${pts(i)} / 150</small></span></button>`).join('')}<div class="label" style="margin-top:20px">USEFUL TOOLS</div><button class="navBtn ${current.screen==='observer'?'active':''}" data-action="observer"><span class="navIcon">◎</span><span class="navText"><strong>Watch & Coach</strong><small>Peer observation scorecard</small></span></button><button class="navBtn ${current.screen==='teacher'?'active':''}" data-action="teacher"><span class="navIcon">▣</span><span class="navText"><strong>Facilitator notes</strong><small>Answers and timings</small></span></button><div class="sideHelp"><b>HOW TO PLAY</b><p>Tap a card, then tap a box. Or drag it using touch or mouse. Complete each challenge to unlock the next.</p></div></div></aside>`}
 function wrap(body){return `${header()}<div class="game">${side()}<main class="main"><div class="mainInner">${body}${footer()}</div></main></div>`}
 function hub(){return `<div class="eyebrow">PRODUCTION CONTROL / ${ESC(current.name).toUpperCase()}</div><h1 class="title">Your crew. Your call.</h1><p class="subtitle">Take on Donald Polson's four Creative Media team challenges. Discuss each answer before one teammate makes the final selection on the IWB.</p><div class="summary"><div class="sumBox"><b>${completed()} / 4</b><small>Missions complete</small></div><div class="sumBox"><b>${total()} / 600</b><small>Team points</small></div><div class="sumBox"><b id="hubTime">${clockText(timeSpent())}</b><small>Time elapsed</small></div><div class="sumBox"><b>${Math.round(total()/6)}%</b><small>Available points earned</small></div></div><div class="progress"><div style="width:${completed()*25}%"></div></div><div class="missionGrid">${MISSIONS.map((m,i)=>{const locked=i>completed()&&!current.done[i];return `<article class="missionCard ${locked?'locked':''} ${current.done[i]?'done':''}"><div class="top"><span>MISSION ${m.tag} / 04</span><span class="icon">${m.icon}</span></div><h3>${m.name}</h3><p>${m.desc}</p><button class="btn ${locked?'ghost':current.done[i]?'secondary':'primary'}" data-action="mission" data-i="${i}" ${locked?'disabled':''}>${current.done[i]?'REVIEW MISSION ✓':locked?'🔒 LOCKED':'PLAY MISSION →'}</button></article>`}).join('')}</div>${completed()===4?`<div class="resultBanner"><div class="eyebrow">CREW CERTIFIED</div><h2>You made the final cut!</h2><p>All four activities are complete. Review your team's performance, compare scores with the other IWB, and debrief your decisions.</p><div style="margin-top:17px"><button class="btn primary" data-action="results">VIEW TEAM RESULTS →</button></div></div>`:`<div class="lesson"><h4>AFTER THE CHALLENGES</h4><p>Use Watch & Coach to evaluate classmates' Bodyswaps conflict-resolution conversations. This IWB game is rule-based; live AI interaction happens in Bodyswaps, not in this downloadable file.</p><button class="btn secondary small topToggle" data-action="observer">OPEN OBSERVER SCORECARD →</button></div>`}`}
@@ -462,7 +463,7 @@ function missionConflict(){let p=current.progress[3],idx=p.idx,{scene,round}=con
 function missionDone(i){return missionHeader(i,'Challenge complete. Your team can now unlock the next activity.','MISSION COMPLETE')+`<div class="resultBanner"><div class="eyebrow">SCENE COMPLETE · MISSION ${MISSIONS[i].tag}</div><div class="resultBig">${pts(i)}<span style="font-size:.26em;color:var(--soft)"> / 150</span></div><h2>${MISSIONS[i].name} ✓</h2><p>${i===0?'You have identified twelve skills that strengthen a production team.':i===1?'You can now distinguish different ways groups make decisions.':i===2?'You recognised leadership styles in real production scenarios.':'You practised calm responses, inclusion and practical solutions in three conflicts.'}</p><div class="missionFooter"><button class="btn primary" data-action="hub">MISSION CONTROL →</button><button class="btn secondary" data-action="review" data-i="${i}">REVIEW ANSWERS</button></div></div>`}
 function results(){const rank=total()>=515?'Gold Crew':total()>=390?'Silver Crew':'Bronze Crew';return `<div class="eyebrow">FINAL CUT / TEAM RESULTS</div><h1 class="title">That's a wrap, ${ESC(current.name)}!</h1><p class="subtitle">Four activities complete. Compare this team's score with the other interactive whiteboard and discuss what you would do differently in a real production group.</p><div class="resultBanner"><div class="eyebrow">DONALD POLSON · CREATIVE MEDIA</div><h2>${rank.toUpperCase()}</h2><div class="resultBig">${total()}<span style="font-size:.26em;color:var(--soft)"> / 600</span></div><p>Completed ${completed()} of 4 missions · ${Math.round(total()/6)}% of available points · Time: ${clockText(timeSpent())}</p></div><div class="resultSplit">${MISSIONS.map((m,i)=>`<div class="resultItem"><strong>${pts(i)} / 150</strong><small>${m.name}</small></div>`).join('')}</div><div class="guideGrid"><div class="guideCard"><h3>3 things we learned</h3><ul><li>Good teamwork needs communication, reliability, respect and conflict resolution.</li><li>Authoritarian, democratic and delegative leadership differ in how decisions are made.</li><li>Conflict should be handled with calm language and clear next steps, not humiliation.</li></ul></div><div class="guideCard"><h3>Make it a discussion</h3><ul><li>Which leadership style was hardest to identify?</li><li>What would you say to Margo when she is overwhelmed?</li><li>How would you handle the team member who failed to write the script?</li></ul></div></div><div class="missionFooter"><div class="miniPill">${linkedTeam ? 'Scores and progress are shared with your teacher.' : 'This board’s score is saved here.'}</div><div><button class="btn secondary" data-action="print-results">PRINT RESULT</button> <button class="btn primary" data-action="observer">WATCH & COACH →</button></div></div>`}
 function observer(){let o=current.observer;return `<div class="eyebrow">PEER OBSERVATION / OPTIONAL</div><h1 class="title">Watch & Coach.</h1><p class="subtitle">Use this while watching a classmate's Bodyswaps scenario or during a group roleplay. Observe how they handle the conflict, then give supportive, specific feedback.</p><div class="lesson"><h4>OBSERVATION IS NOT LIVE AI</h4><p>The IWB website cannot access a Bodyswaps conversation. Students can watch the headset user's displayed session when the teacher has enabled screen casting, then enter their own ratings here. The rubric is saved on this IWB only.</p></div><section class="panel"><div class="panelTop"><b>YOUR OBSERVATION CARD</b><span>6 indicators / 12 possible peer points</span></div><div class="panelBody"><div class="fieldgroup"><label><span class="fieldlabel">Who are you observing?</span><input class="field" id="obsName" maxlength="90" placeholder="Student / roleplay participant" value="${ESC(o.student)}"></label><label><span class="fieldlabel">Which scenario?</span><select class="field" id="obsScenario">${CONFLICTS.map(s=>`<option ${o.scenario===s.name?'selected':''}>${ESC(s.name)}</option>`).join('')}</select></label></div><div class="ratingRows">${RUBRIC.map((r,i)=>`<div class="ratingRow"><div><b>${i+1}. ${r[0]}</b><small>${r[1]}</small></div><div class="ratingChoices" role="group" aria-label="${ESC(r[0])} rating">${[0,1,2].map(v=>`<button class="rate ${o.ratings[i]===v?'active':''}" data-rate="${i}" data-value="${v}" aria-pressed="${o.ratings[i]===v}">${v===0?'0 · Not yet':v===1?'1 · Developing':'2 · Effective'}</button>`).join('')}</div></div>`).join('')}</div><div class="summary"><div class="sumBox"><b>${Object.values(o.ratings).filter(v=>v!==undefined).length}/6</b><small>Indicators rated</small></div><div class="sumBox"><b>${Object.values(o.ratings).reduce((sum,v)=>sum+Number(v||0),0)}/12</b><small>Peer points</small></div></div><div class="observerReflection"><label class="fieldlabel" for="obsGood">What went well? Give one specific example.</label><textarea class="textArea" id="obsGood" placeholder="They showed active listening when…">${ESC(o.good)}</textarea><label class="fieldlabel" for="obsImprove">What could be improved?</label><textarea class="textArea" id="obsImprove" placeholder="Next time they could…">${ESC(o.improve)}</textarea><label class="fieldlabel" for="obsWould">What would YOU say in the same situation?</label><textarea class="textArea" id="obsWould" placeholder="I would respond by saying…">${ESC(o.would)}</textarea><div class="printNotes" id="print-notes"></div></div><div class="missionFooter"><span class="note">Use constructive feedback. The peer rating does not affect game points.</span><div><button class="btn secondary" data-action="observer-clear">CLEAR CARD</button> <button class="btn secondary" data-action="observer-print">PRINT</button> <button class="btn primary" data-action="observer-download">SAVE .TXT →</button></div></div></div></section>`}
-function teacher(){return `<div class="eyebrow">FACILITATOR PANEL / DONALD POLSON</div><h1 class="title">Run of show.</h1><p class="subtitle">2 December 2026 · 13:15–14:45 · Ealing Immersive Room · 16 learners · 8 headsets and two interactive whiteboards.</p><div class="guideGrid"><div class="guideCard"><h3>Set up the room</h3><ul><li>IWB 1: select Team A, four learners.</li><li>IWB 2: select Team B, four learners.</li><li>Remaining eight learners start VR induction / Bodyswaps.</li><li>Use the Team A and Team B links from Teacher scores if you want to review scores together. Open the main page on each board for local play.</li><li>After approximately 25–30 minutes, rotate the groups. Teams on separate devices have independent scores.</li></ul></div><div class="guideCard"><h3>Suggested 30-minute block</h3><ul><li>0–3 min: Teams form, discuss roles and pick names.</li><li>3–10 min: Sort the teamwork skills.</li><li>10–16 min: Leadership styles quiz.</li><li>16–22 min: Match the leadership scenarios.</li><li>22–28 min: Solve three conflict situations.</li><li>28–30 min: Compare scores, debrief, rotate.</li></ul></div><div class="guideCard"><h3>Lesson objectives</h3><ul><li>Identify and classify teamwork skills.</li><li>Differentiate authoritarian, democratic and delegative (laissez-faire) leadership.</li><li>Recognise leadership styles in Creative Media group scenarios.</li><li>Practise de-escalating missing work, humiliation and frustration.</li><li>Observe and evaluate peer conflict-resolution conversations.</li></ul></div><div class="guideCard"><h3>Facilitation guidance</h3><ul><li>Encourage all four learners to contribute, not only the person nearest the screen.</li><li>Rotate who touches the IWB after every mission.</li><li>Do not equate authoritarian leadership with bullying. Humiliation is unacceptable under any style.</li><li>Discuss leadership styles as descriptive approaches. Suitability depends on context.</li><li>The VR AI roleplays are separate from this offline rule-based activity.</li></ul></div></div><section class="panel"><div class="panelTop"><b>ANSWER KEY / LEARNING NOTES</b><span>Available to teachers and learners</span></div><div class="panelBody"><h3>Mission 1: Teamwork skills</h3><table class="teacherTable"><thead><tr><th>Category</th><th>Correct cards</th></tr></thead><tbody>${CATEGORIES.map(c=>`<tr><td>${c.title}</td><td>${SKILLS.filter(s=>s.cat===c.id).map(s=>ESC(s.label)).join(' · ')}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 2: Leadership quiz</h3><table class="teacherTable"><thead><tr><th>#</th><th>Correct answer</th></tr></thead><tbody>${QUESTIONS.map((q,i)=>`<tr><td>${i+1}</td><td>${ESC(q.opts[q.a])}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 3: Leadership scenario matching</h3><table class="teacherTable"><thead><tr><th>Style</th><th>Scenarios</th></tr></thead><tbody>${STYLES.map(st=>`<tr><td>${st.name}</td><td>${SCENARIOS.filter(s=>s.cat===st.id).map(s=>ESC(s.text)).join(' · ')}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 4: Conflict clinic</h3><table class="teacherTable"><thead><tr><th>Scenario</th><th>Q1</th><th>Q2</th></tr></thead><tbody>${CONFLICTS.map(c=>`<tr><td>${c.name}</td><td>${ESC(c.qs[0].opts[c.qs[0].a])}</td><td>${ESC(c.qs[1].opts[c.qs[1].a])}</td></tr>`).join('')}</tbody></table></div></section><div class="missionFooter"><span class="note">Teacher scores shares points and mission progress. Observation cards stay on their own board.</span><button class="btn secondary" data-action="teacher-print">PRINT FACILITATOR GUIDE</button></div>`}
+function teacher(){return `<div class="eyebrow">FACILITATOR PANEL / DONALD POLSON</div><h1 class="title">Run of show.</h1><p class="subtitle">2 December 2026 · 13:15–14:45 · Ealing Immersive Room · 16 learners · 8 headsets and two interactive whiteboards.</p><div class="guideGrid"><div class="guideCard"><h3>Set up the room</h3><ul><li>IWB 1: select Team A, four learners.</li><li>IWB 2: select Team B, four learners.</li><li>Remaining eight learners start VR induction / Bodyswaps.</li><li>Start a session in Teacher scores. Open this same page on each whiteboard and choose Team A or Team B.</li><li>After approximately 25–30 minutes, rotate the groups. Teams on separate devices have independent scores.</li></ul></div><div class="guideCard"><h3>Suggested 30-minute block</h3><ul><li>0–3 min: Teams form, discuss roles and pick names.</li><li>3–10 min: Sort the teamwork skills.</li><li>10–16 min: Leadership styles quiz.</li><li>16–22 min: Match the leadership scenarios.</li><li>22–28 min: Solve three conflict situations.</li><li>28–30 min: Compare scores, debrief, rotate.</li></ul></div><div class="guideCard"><h3>Lesson objectives</h3><ul><li>Identify and classify teamwork skills.</li><li>Differentiate authoritarian, democratic and delegative (laissez-faire) leadership.</li><li>Recognise leadership styles in Creative Media group scenarios.</li><li>Practise de-escalating missing work, humiliation and frustration.</li><li>Observe and evaluate peer conflict-resolution conversations.</li></ul></div><div class="guideCard"><h3>Facilitation guidance</h3><ul><li>Encourage all four learners to contribute, not only the person nearest the screen.</li><li>Rotate who touches the IWB after every mission.</li><li>Do not equate authoritarian leadership with bullying. Humiliation is unacceptable under any style.</li><li>Discuss leadership styles as descriptive approaches. Suitability depends on context.</li><li>The VR AI roleplays are separate from this offline rule-based activity.</li></ul></div></div><section class="panel"><div class="panelTop"><b>ANSWER KEY / LEARNING NOTES</b><span>Available to teachers and learners</span></div><div class="panelBody"><h3>Mission 1: Teamwork skills</h3><table class="teacherTable"><thead><tr><th>Category</th><th>Correct cards</th></tr></thead><tbody>${CATEGORIES.map(c=>`<tr><td>${c.title}</td><td>${SKILLS.filter(s=>s.cat===c.id).map(s=>ESC(s.label)).join(' · ')}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 2: Leadership quiz</h3><table class="teacherTable"><thead><tr><th>#</th><th>Correct answer</th></tr></thead><tbody>${QUESTIONS.map((q,i)=>`<tr><td>${i+1}</td><td>${ESC(q.opts[q.a])}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 3: Leadership scenario matching</h3><table class="teacherTable"><thead><tr><th>Style</th><th>Scenarios</th></tr></thead><tbody>${STYLES.map(st=>`<tr><td>${st.name}</td><td>${SCENARIOS.filter(s=>s.cat===st.id).map(s=>ESC(s.text)).join(' · ')}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 4: Conflict clinic</h3><table class="teacherTable"><thead><tr><th>Scenario</th><th>Q1</th><th>Q2</th></tr></thead><tbody>${CONFLICTS.map(c=>`<tr><td>${c.name}</td><td>${ESC(c.qs[0].opts[c.qs[0].a])}</td><td>${ESC(c.qs[1].opts[c.qs[1].a])}</td></tr>`).join('')}</tbody></table></div></section><div class="missionFooter"><span class="note">Teacher scores shares points and mission progress. Observation cards stay on their own board.</span><button class="btn secondary" data-action="teacher-print">PRINT FACILITATOR GUIDE</button></div>`}
 function resumeShow(){if(current.screen==='intro')return intro();if(current.screen==='hub')return wrap(hub());if(current.screen==='mission'){let i=current.focus;if(current.done[i])return wrap(missionDone(i));return wrap([missionSkills,missionLeadership,missionMatching,missionConflict][i]())}if(current.screen==='observer')return wrap(observer());if(current.screen==='results')return wrap(results());if(current.screen==='teacher')return wrap(teacher());return wrap(hub())}
 function render() {
   const active = document.activeElement;
@@ -547,7 +548,7 @@ function closeModal() {
   $('#modal').classList.remove('scorePanel');
   modalTrigger?.focus({ preventScroll: true });
 }
-function help(){modal(`<div class="eyebrow">QUICK START / DONALD POLSON</div><h2>How to run The Teamwork Studio</h2><p>Open the activity in Chrome or Edge on each interactive whiteboard. If the teacher gives you a team link, it selects your team automatically. Give each team four learners. Tap cards then tap target boxes, or drag and drop. Rotate which teammate controls the screen after each mission.</p><div class="guideGrid" style="margin:15px 0"><div class="guideCard"><h3>Play time</h3><p>Approximately 20–25 minutes for four missions, plus peer observation and debrief.</p></div><div class="guideCard"><h3>Offline mode</h3><p>Once the page loads, all four activities work without a connection. Shared scores update when the board reconnects.</p></div><div class="guideCard"><h3>Two-team scores</h3><p>Each board saves its own game. Create a session under Teacher scores and use its team links to share scores and mission progress.</p></div><div class="guideCard"><h3>Teacher notes</h3><p>Open the Facilitator Notes panel from the sidebar to view the answer key and suggested room rotation.</p></div></div><button class="btn primary" data-modal="cancel">LET'S PLAY</button>${current?` <button class="btn ghost" data-modal="reset">RESTART TEAM'S GAME</button>`:''}`)}
+function help(){modal(`<div class="eyebrow">QUICK START / DONALD POLSON</div><h2>How to run The Teamwork Studio</h2><p>Start a session in Teacher scores, then open this same page on both whiteboards. Choose Team A on one board and Team B on the other. Give each team four learners. Tap cards then tap target boxes, or drag and drop. Rotate which teammate controls the screen after each mission.</p><div class="guideGrid" style="margin:15px 0"><div class="guideCard"><h3>Play time</h3><p>Approximately 20–25 minutes for four missions, plus peer observation and debrief.</p></div><div class="guideCard"><h3>Offline mode</h3><p>Once the page loads, all four activities work without a connection. Shared scores update when the board reconnects.</p></div><div class="guideCard"><h3>Two-team scores</h3><p>Each board saves its own game. When a teacher session is open, the boards share points and mission progress automatically.</p></div><div class="guideCard"><h3>Teacher notes</h3><p>Open the Facilitator Notes panel from the sidebar to view the answer key and suggested room rotation.</p></div></div><button class="btn primary" data-modal="cancel">LET'S PLAY</button>${current?` <button class="btn ghost" data-modal="reset">RESTART TEAM'S GAME</button>`:''}`)}
 function observerSummary(){const o=current.observer;return `THE TEAMWORK STUDIO — PEER OBSERVATION\nTeacher: Donald Polson | West London College\nTeam: ${current.name} | IWB ${current.team==='a'?'1':'2'}\nObserved participant: ${o.student||'(not entered)'}\nScenario: ${o.scenario}\n\n${RUBRIC.map((r,i)=>r[0]+': '+(o.ratings[i]===undefined?'Not rated':o.ratings[i]+'/2')).join('\n')}\n\nTotal: ${Object.values(o.ratings).reduce((s,v)=>s+Number(v||0),0)}/12\n\nWhat went well:\n${o.good||'-'}\n\nWhat could improve:\n${o.improve||'-'}\n\nWhat I would say:\n${o.would||'-'}\n\nNote: Peer reflection, not an official Bodyswaps AI assessment.\n`}
 function download(content,name,type='text/plain'){const blob=new Blob([content],{type:type+';charset=utf-8'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function fillPrintNotes() {
@@ -566,22 +567,58 @@ function printPage() {
   window.print();
 }
 window.addEventListener('beforeprint', fillPrintNotes);
-function start() {
+async function start() {
+  if (choosingTeam || current) return;
   const team = screenIntroTeam;
-  const name = ($('#teamName')?.value || '').trim() || ('Studio ' + team.toUpperCase());
+  const input = $('#teamName');
+  const enteredName = input.value.trim();
+  const control = $('[data-action="start"]');
+  choosingTeam = true;
+  control.disabled = true;
+  let sharing = null;
+  let connectionFailed = false;
+  try {
+    sharing = await findClassroomTeam(team);
+  } catch {
+    connectionFailed = true;
+  } finally {
+    choosingTeam = false;
+    control.disabled = false;
+  }
+  if (sharing === 'taken') {
+    toast('That team is already open on another board. Choose the other team.');
+    return;
+  }
+  linkedTeam = sharing;
+  const last = readLocal(boardSessionStorage);
+  const nextKey = gameKey(linkedTeam?.session || linkedTeam?.token || (last?.id === team ? last.session : null));
+  if (nextKey !== KEY) {
+    KEY = nextKey;
+    states = getState();
+  }
+  const defaultName = 'Studio ' + team.toUpperCase();
+  const name = (enteredName && enteredName !== defaultName ? enteredName : states[team]?.name || enteredName) || defaultName;
   introName = name;
+  scoreStatus = 'Sharing scores…';
   restore(team, name);
   render();
   focusTitle();
   window.scrollTo({ top: 0, behavior: 'instant' });
+  if (connectionFailed) toast('Could not join the classroom. This game is saved on this board.');
 }
-function switchTeam() {
+async function switchTeam(button) {
+  if (choosingTeam) return;
+  choosingTeam = true;
+  button.disabled = true;
   if (current.screen === 'observer') storeForm();
   clockPause();
+  await releaseClassroomTeam();
   screenIntroTeam = current.team;
   introName = current.name;
   mobileOpen = false;
   current = null;
+  linkedTeam = legacyTeam;
+  choosingTeam = false;
   render();
   $('#team' + screenIntroTeam.toUpperCase()).focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -603,8 +640,8 @@ document.addEventListener('fullscreenchange', () => {
   const control = $('[data-action="fullscreen"]');
   if (control) control.textContent = document.fullscreenElement ? 'EXIT FULLSCREEN' : '⛶ FULLSCREEN';
 });
-function selectTeam(team){screenIntroTeam=team;introName=states[team]?.name||('Studio '+team.toUpperCase());render()}
-function action(act,btn){if(act==='start')return start();if(act==='switch-team')return switchTeam();if(act==='mobile-menu')return toggleMenu(btn);if(act==='hub')return view('hub');if(act==='mission'){let i=Number(btn.dataset.i);if(i>completed()&&!current.done[i])return toast('Complete earlier challenges first.');return view('mission',i)}if(act==='finish')return finish(Number(btn.dataset.i));if(act==='next-question')return nextQ(Number(btn.dataset.mission));if(act==='observer')return view('observer');if(act==='teacher')return view('teacher');if(act==='results')return view('results');if(act==='help')return help();if(act==='teacher-scores')return openTeacherScores();if(act==='fullscreen')return toggleFullscreen();if(act==='sound'){current.muted=!current.muted;keep();render();return}if(act==='review'){const i=Number(btn.dataset.i);return modal(`<h2>${MISSIONS[i].name} · answer review</h2><p>${i===0?CATEGORIES.map(c=>c.title+': '+SKILLS.filter(s=>s.cat===c.id).map(s=>s.label).join(', ')).join('<p>'):i===1?QUESTIONS.map((q,j)=>`<b>${j+1}.</b> ${ESC(q.opts[q.a])}<p>${ESC(q.why)}</p>`).join(''):i===2?STYLES.map(s=>`<b>${s.name}:</b> ${SCENARIOS.filter(x=>x.cat===s.id).map(x=>x.text).join('; ')}`).join('<p>'):CONFLICTS.map(c=>c.name+': '+c.qs.map(q=>q.opts[q.a]).join(' / ')).join('<p>')}</p><button class="btn primary" data-modal="cancel">CLOSE</button>`)}if(act==='observer-clear')return modal(`<h2>Clear the observation card?</h2><p>This deletes the observation fields saved on this whiteboard.</p><button class="btn ghost" data-modal="cancel">CANCEL</button> <button class="btn primary" data-modal="clear-observer">CLEAR CARD</button>`);if(act==='observer-download'){storeForm();download(observerSummary(),`Teamwork_Observation_${current.team.toUpperCase()}.txt`);toast('Observation text file saved.');return}if(act==='observer-print'||act==='teacher-print'||act==='print-results'){storeForm();printPage();return}}
+function selectTeam(team){if(choosingTeam)return;screenIntroTeam=team;introName=states[team]?.name||('Studio '+team.toUpperCase());render()}
+function action(act,btn){if(act==='start')return start();if(act==='switch-team')return switchTeam(btn);if(act==='mobile-menu')return toggleMenu(btn);if(act==='hub')return view('hub');if(act==='mission'){let i=Number(btn.dataset.i);if(i>completed()&&!current.done[i])return toast('Complete earlier challenges first.');return view('mission',i)}if(act==='finish')return finish(Number(btn.dataset.i));if(act==='next-question')return nextQ(Number(btn.dataset.mission));if(act==='observer')return view('observer');if(act==='teacher')return view('teacher');if(act==='results')return view('results');if(act==='help')return help();if(act==='teacher-scores')return openTeacherScores();if(act==='fullscreen')return toggleFullscreen();if(act==='sound'){current.muted=!current.muted;keep();render();return}if(act==='review'){const i=Number(btn.dataset.i);return modal(`<h2>${MISSIONS[i].name} · answer review</h2><p>${i===0?CATEGORIES.map(c=>c.title+': '+SKILLS.filter(s=>s.cat===c.id).map(s=>s.label).join(', ')).join('<p>'):i===1?QUESTIONS.map((q,j)=>`<b>${j+1}.</b> ${ESC(q.opts[q.a])}<p>${ESC(q.why)}</p>`).join(''):i===2?STYLES.map(s=>`<b>${s.name}:</b> ${SCENARIOS.filter(x=>x.cat===s.id).map(x=>x.text).join('; ')}`).join('<p>'):CONFLICTS.map(c=>c.name+': '+c.qs.map(q=>q.opts[q.a]).join(' / ')).join('<p>')}</p><button class="btn primary" data-modal="cancel">CLOSE</button>`)}if(act==='observer-clear')return modal(`<h2>Clear the observation card?</h2><p>This deletes the observation fields saved on this whiteboard.</p><button class="btn ghost" data-modal="cancel">CANCEL</button> <button class="btn primary" data-modal="clear-observer">CLEAR CARD</button>`);if(act==='observer-download'){storeForm();download(observerSummary(),`Teamwork_Observation_${current.team.toUpperCase()}.txt`);toast('Observation text file saved.');return}if(act==='observer-print'||act==='teacher-print'||act==='print-results'){storeForm();printPage();return}}
 document.addEventListener('click',e=>{if(draggedClick(e))return;let team=e.target.closest('[data-team]');if(team&&!current)return selectTeam(team.dataset.team);let s=e.target.closest('[data-skill]');if(s&&current)return cardSkill(s.dataset.skill);let dr=e.target.closest('[data-drop]');if(dr&&current)return skillDrop(dr.dataset.drop);let sc=e.target.closest('[data-scene]');if(sc&&current)return cardScene(sc.dataset.scene);let st=e.target.closest('[data-style]');if(st&&current)return sceneDrop(st.dataset.style);let choice=e.target.closest('[data-mission-choice]');if(choice&&current)return answer(Number(choice.dataset.missionChoice),Number(choice.dataset.choice));let rate=e.target.closest('[data-rate]');if(rate&&current){storeForm();current.observer.ratings[rate.dataset.rate]=Number(rate.dataset.value);keep();render();return}let a=e.target.closest('[data-action]');if(a)return action(a.dataset.action,a);let b=e.target.closest('[data-modal]');if(b){let which=b.dataset.modal;closeModal();if(which==='reset')return resetEverything();if(which==='confirm-reset'){let team=current.team,n=current.name;states[team]=blank();current=states[team];current.started=true;current.team=team;current.name=n;current.screen='hub';keep();render();toast('This team has been restarted.')}if(which==='clear-observer'){current.observer=blank().observer;keep();render();$('#obsName').focus()}return}});
 document.addEventListener('change',e=>{if(e.target.matches('#obsScenario'))storeForm()});document.addEventListener('input',e=>{if(e.target.matches('#teamName'))introName=e.target.value;if(e.target.matches('#obsName,#obsGood,#obsImprove,#obsWould'))storeForm()});
 const dragType = 'application/x-teamwork-card';
@@ -754,13 +791,13 @@ let pendingScore;
 let submittedScore;
 let scoreSending = false;
 
-async function scoreApi(method, body = {}, keepalive = false) {
+async function scoreApi(method, body = {}, keepalive = false, timeout = 7000) {
   const response = await fetch(scoreEndpoint + method, {
     method: 'POST',
     headers: { apikey: scoreKey, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     keepalive,
-    signal: AbortSignal.timeout(7000),
+    signal: AbortSignal.timeout(timeout),
   });
   if (!response.ok) throw new Error('Score service returned ' + response.status);
   return response.json();
@@ -817,32 +854,8 @@ async function flushScore() {
 }
 
 function savedScoreRoom() {
-  try {
-    const room = JSON.parse(localStorage.getItem(scoreStorageKey));
-    return room && [room.review, room.a, room.b].every(isScoreToken) ? room : null;
-  } catch {
-    return null;
-  }
-}
-
-function scoreLink(params) {
-  const url = new URL(location.href);
-  url.hash = new URLSearchParams(params).toString();
-  return url.href;
-}
-
-function shareLinks(room) {
-  const links = [
-    ['Team A', scoreLink({ team: 'a', join: room.a })],
-    ['Team B', scoreLink({ team: 'b', join: room.b })],
-    ['Teacher review', scoreLink({ review: room.review })],
-  ];
-  return `<p>Open each team’s link on its whiteboard. Keep the teacher review link for later.</p>
-    <div class="scoreLinks">${links.map(([label, href], i) => `<div class="scoreLink">
-      <label for="score-link-${i}">${label}</label>
-      <div><input id="score-link-${i}" class="input" readonly value="${ESC(href)}">
-        <button class="btn secondary small" type="button" data-score-copy="${i}" aria-label="Copy ${label} link">Copy link</button></div>
-    </div>`).join('')}</div>`;
+  const room = readLocal(scoreStorageKey);
+  return isScoreToken(room?.review) && (room.walkin || [room.a, room.b].every(isScoreToken)) ? room : null;
 }
 
 function openTeacherScores(room = savedScoreRoom()) {
@@ -851,13 +864,16 @@ function openTeacherScores(room = savedScoreRoom()) {
   scorePanelOpen = true;
   scoreReadId = review;
   clearInterval(scorePoll);
+  const ownsWalkin = completeRoom?.walkin && !reviewFromLink;
+  const startButton = '<button type="button" class="btn primary" data-create-score-room>Start session</button>';
+  const waitingHelp = '<p>Start the session here, then open this same page on both whiteboards. Choose Team A on one board and Team B on the other.</p>';
   modal(`<h2>Teacher scores</h2>
-    ${review ? `${completeRoom ? shareLinks(completeRoom) : '<p>Review the two teams’ scores and mission progress.</p>'}
+    ${review ? `${ownsWalkin ? waitingHelp : '<p>Review the two teams’ scores and mission progress.</p>'}
       <div id="score-results" class="scoreResults"></div>
-      <p id="score-review-status" role="status">Loading scores…</p>`
-      : `<p>Create a session to get one link for each board. It shares points and mission progress only.</p>
-        <button type="button" class="btn primary" data-create-score-room>Create session</button>
-        <p id="score-review-status" role="status"></p>`}
+      <p id="score-review-status" role="status">Loading scores…</p>
+      ${ownsWalkin ? '<button type="button" class="btn secondary" data-end-score-room hidden>End session</button>' : ''}
+      ${ownsWalkin ? startButton.replace('data-create-score-room','data-create-score-room hidden') : completeRoom ? startButton : ''}`
+      : `${waitingHelp}${startButton}<p id="score-review-status" role="status"></p>`}
     <button class="btn ghost" data-modal="cancel">Close</button>`);
   $('#modal').classList.add('scorePanel');
   if (review) {
@@ -891,9 +907,17 @@ async function refreshTeacherScores(review) {
       const cards = renderSharedScores(scores);
       const results = $('#score-results');
       if (results.innerHTML !== cards) results.innerHTML = cards;
-      if (status.textContent !== 'Scores update automatically while this panel is open.') {
-        status.textContent = 'Scores update automatically while this panel is open.';
+      const statusText = scores.open === true
+        ? 'Session open. Both boards can join from the main page.'
+        : scores.open === false ? 'Session ended. Final scores are still available.'
+        : 'Scores update automatically while this panel is open.';
+      if (status.textContent !== statusText) status.textContent = statusText;
+      const end = $('[data-end-score-room]');
+      if (end) {
+        end.hidden = scores.open !== true;
+        $('[data-create-score-room]').hidden = scores.open !== false;
       }
+      if (scores.open === false) clearInterval(scorePoll);
     } else {
       clearInterval(scorePoll);
       status.textContent = 'This score link has expired or is unavailable.';
@@ -916,8 +940,13 @@ document.addEventListener('click', async (event) => {
     create.disabled = true;
     status.textContent = 'Creating links…';
     try {
-      const room = await scoreApi('iwb_create_score_room');
-      try { localStorage.setItem(scoreStorageKey, JSON.stringify(room)); } catch { /* Links still work. */ }
+      const room = await scoreApi('iwb_open_walkin');
+      if (!room) {
+        status.textContent = 'A session is already open. Use Teacher scores on the browser that started it.';
+        create.disabled = false;
+        return;
+      }
+      writeLocal(scoreStorageKey, room);
       if (scorePanelOpen && create.isConnected) openTeacherScores(room);
     } catch {
       if (status.isConnected) status.textContent = 'Could not create a session. Check the connection and try again.';
@@ -925,17 +954,18 @@ document.addEventListener('click', async (event) => {
     }
     return;
   }
-  const copy = event.target.closest('[data-score-copy]');
-  if (copy) {
-    const field = $('#score-link-' + copy.dataset.scoreCopy);
+  const end = event.target.closest('[data-end-score-room]');
+  if (end) {
+    end.disabled = true;
+    const review = scoreReadId;
     try {
-      await navigator.clipboard.writeText(field.value);
-      toast('Link copied.');
+      await scoreApi('iwb_end_walkin', { p_review: review });
+      if (scorePanelOpen && scoreReadId === review) openTeacherScores();
     } catch {
-      field.focus();
-      field.select();
-      toast('Copy the selected link.');
+      if (end.isConnected) $('#score-review-status').textContent = 'Could not end the session. Try again.';
+      end.disabled = false;
     }
+    return;
   }
 });
 window.addEventListener('online', () => {
@@ -943,6 +973,48 @@ window.addEventListener('online', () => {
   if (scorePanelOpen && scoreReadId) void refreshTeacherScores(scoreReadId);
 });
 window.addEventListener('pagehide', () => { if (pendingScore) void flushScore(); });
+function readLocal(key) {
+  try { return JSON.parse(localStorage.getItem(key)); }
+  catch { return null; }
+}
+
+function writeLocal(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch { /* The current game can still run in memory. */ }
+}
+
+let boardIdentity;
+function deviceId() {
+  if (!boardIdentity) {
+    const saved = readLocal('wlc_teamwork_board_v1');
+    boardIdentity = isScoreToken(saved) ? saved : crypto.randomUUID();
+    writeLocal('wlc_teamwork_board_v1', boardIdentity);
+  }
+  return boardIdentity;
+}
+
+async function findClassroomTeam(team) {
+  if (legacyTeam || location.protocol === 'file:') return legacyTeam;
+  const response = await scoreApi('iwb_join_walkin', { p_side: team, p_board: deviceId() }, false, 3500);
+  if (response?.status === 'taken') return 'taken';
+  if (response?.status !== 'joined') return null;
+  writeLocal(boardSessionStorage, { id: team, session: response.id });
+  return { id: team, session: response.id, token: response.token, walkin: true };
+}
+
+async function releaseClassroomTeam() {
+  if (!linkedTeam?.walkin) return;
+  try {
+    await flushScore();
+    await scoreApi('iwb_release_walkin', { p_team: linkedTeam.token }, true, 3500);
+  } catch {
+    // A disconnected board can still return to its game using its browser identity.
+  }
+  clearTimeout(scoreTimer);
+  pendingScore = null;
+  submittedScore = null;
+}
+
 render();
 if (reviewFromLink && !linkedTeam) openTeacherScores();
 </script>
