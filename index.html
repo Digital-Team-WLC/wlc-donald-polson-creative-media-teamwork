@@ -1,11 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>The Teamwork Studio | WLC</title><link rel="stylesheet" href="studio.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Teamwork Studio | WLC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./studio.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script type="module" src="./studio.js"></script>
+</head>
 <body>
-<div class="shell">
-<header><div class="brand"><div class="mark" aria-hidden="true">▶</div><div><span class="eyebrow">WEST LONDON COLLEGE · CREATIVE MEDIA</span><b>THE TEAMWORK STUDIO<span class="live"> LIVE</span></b></div></div><div class="headerActions"><span id="connection" class="chip">Not connected</span><button id="fullscreen" class="secondary" aria-label="Toggle fullscreen">⛶ Fullscreen</button><button id="home" class="secondary" hidden>Home</button></div></header>
-<main id="app" aria-live="off"><section class="hero"><span class="eyebrow">PRODUCTION BRIEF 01 / TEAMWORK</span><h1>Great films.<br> <em>Greater teams.</em></h1><p>Four challenges. Two crews. One shared studio. Build your teamwork, leadership and conflict resolution skills.</p><div class="actions"><button id="teamEntry">Join a team</button><button class="secondary" id="teacherEntry">Teacher dashboard</button></div><p class="small">Donald Polson · Talented Teamwork · 600 points</p></section></main>
-<div id="message" class="message" role="status" aria-live="polite" hidden></div>
-<footer><span>CREATIVE MEDIA / TALENTED TEAMWORK</span><span>Anonymous team activity · No student names</span></footer>
-</div>
-<script type="module" src="studio.js"></script>
-</body></html>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">▶</div>
+        <div><span class="eyebrow">West London College · Creative Media</span><b>The Teamwork Studio</b></div>
+      </div>
+      <div class="headerActions">
+        <span id="connection" class="chip" hidden></span>
+        <button id="fullscreen" class="secondary" aria-label="Toggle fullscreen" hidden>Fullscreen</button>
+        <button id="home" class="secondary" hidden>Home</button>
+      </div>
+    </header>
+    <main id="app"><p>Loading the Teamwork Studio…</p></main>
+    <noscript>Enable JavaScript to use the Teamwork Studio.</noscript>
+    <footer><span>Donald Polson · Creative Media</span><span>Team activity · No learner names</span></footer>
+  </div>
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
