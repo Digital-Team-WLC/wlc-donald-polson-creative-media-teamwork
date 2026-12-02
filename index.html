@@ -1,32 +1,950 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>The Teamwork Studio | WLC</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./studio.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-  <script type="module" src="./studio.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<meta name="description" content="The Teamwork Studio: touch-first Creative Media teamwork and leadership challenge for West London College, facilitated by Donald Polson.">
+<title>The Teamwork Studio | Donald Polson • WLC</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#070d1b;--nav:#091225;--surface:#111e37;--panel:#14243f;--line:#2b4160;--soft:#a2b6cd;--muted:#7992b3;--txt:#f7fbff;--aqua:#40e4d0;--pink:#ff7dac;--violet:#a598ff;--gold:#ffcf75;--green:#7befac;--red:#ff9aa2;--glow:rgba(55,224,206,.2);--ease:cubic-bezier(.22,.7,.2,1)}
+body.team-b{--aqua:#b69eff;--pink:#ffbe79;--violet:#5edbfa;--glow:rgba(173,143,255,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--txt);background:radial-gradient(ellipse 80% 60% at 88% 0%,#192b53 0%,transparent 66%),radial-gradient(ellipse 55% 70% at 8% 90%,#1c1c42 0%,transparent 68%),var(--bg);font-family:Inter,Aptos,'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.45;font-size:17px;min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#7fbbf00c 1px,transparent 1px),linear-gradient(90deg,#7fbbf00c 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,#0000,#0009);z-index:0}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em}h1{line-height:1.03}p{line-height:1.55}.shell{position:relative;z-index:1;max-width:1920px;margin:0 auto;min-height:100vh}.head{min-height:85px;display:flex;align-items:center;padding:14px clamp(24px,4vw,70px);gap:18px;background:#071022df;border-bottom:1px solid #47658f47;backdrop-filter:blur(25px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:13px;min-width:230px}.brandIcon{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--aqua),#5c69d8);box-shadow:0 0 26px var(--glow);display:grid;place-items:center;color:#061724;font-size:23px;font-weight:1000;transform:rotate(-6deg)}.brandTitle{font-size:18px;font-weight:950;line-height:1.16}.brandSub{font-size:10px;color:var(--soft);letter-spacing:.17em;text-transform:uppercase;font-weight:800;margin-top:5px}.headRight{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}.chip{border:1px solid var(--line);background:#17304a70;border-radius:100px;padding:8px 13px;color:#d3e4fa;font-weight:850;font-size:12px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.chip .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}.iconbtn{min-height:43px;color:#e2f4ff;background:#182a49;border:1px solid #3e5674;border-radius:12px;padding:10px 14px;font-weight:850;font-size:13px;display:inline-flex;gap:7px;align-items:center;justify-content:center}.iconbtn:hover{border-color:var(--aqua);background:#1d3960}.btn{border:1px solid transparent;border-radius:15px;padding:14px 23px;font-weight:950;letter-spacing:-.01em;min-height:55px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s,background .1s}.btn:active,.iconbtn:active,.skillcard:active,.drop:active,.option:active,.scenario:active{transform:scale(.985)}.btn.primary{background:linear-gradient(115deg,var(--aqua),#8bceff);color:#031928;box-shadow:0 8px 40px var(--glow)}.btn.secondary{background:#20375a;border-color:#466889;color:#e6faff}.btn.ghost{background:transparent;border-color:#3a587b;color:#e0eefc}.btn:hover:not(:disabled){filter:brightness(1.12)}.btn.small{min-height:41px;padding:9px 14px;border-radius:11px;font-size:12px}.eyebrow{color:var(--aqua);letter-spacing:.17em;text-transform:uppercase;font-size:12px;font-weight:950;display:flex;gap:10px;align-items:center}.eyebrow:before{content:"";width:27px;height:2px;background:var(--aqua)}.intro{padding:clamp(30px,4vw,75px);min-height:calc(100vh - 85px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:clamp(18px,3vw,60px);align-items:center;position:relative}.introText{position:relative;z-index:2}.intro h1{font-size:clamp(60px,7.4vw,123px);font-weight:1000;margin:24px 0 18px;max-width:970px}.outlineText{-webkit-text-stroke:1.5px #a0b2ff;color:transparent}.introLead{font-size:clamp(18px,1.65vw,25px);max-width:800px;color:#d2deef}.introDesc{margin-top:22px;color:var(--soft);max-width:650px;font-size:16px}.heroStats{display:flex;gap:13px;flex-wrap:wrap;margin:32px 0}.stat{border:1px solid #3a5172;background:#10233ddd;border-radius:13px;padding:14px 19px;min-width:110px}.stat b{font-size:25px;display:block;line-height:1}.stat small{display:block;color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-top:6px}.teamSetup{max-width:660px;padding:21px;background:linear-gradient(135deg,#183154ed,#11223de8);border:1px solid #456887;border-radius:19px;box-shadow:0 19px 45px #02051050}.teamSetupLabel{font-size:12px;color:var(--soft);font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:13px}.teamOptions{display:grid;grid-template-columns:1fr 1fr;gap:11px}.teamTile{padding:13px;text-align:left;background:#172c4b;border:2px solid #365471;color:var(--txt);border-radius:12px;font-weight:850;display:flex;align-items:center;gap:10px;min-height:62px}.teamTile[data-selected="true"]{border-color:var(--aqua);background:#1b4654;box-shadow:0 0 0 1px var(--glow)}.teamTile .logo{width:31px;height:31px;border-radius:9px;background:#4ee1cc;color:#09283a;display:grid;place-items:center}.teamTile.b .logo{background:#ab93ff}.setupLast{display:flex;gap:12px;align-items:center;margin-top:14px}.input{border:1px solid #4b6688;color:#fff;background:#0c1931;border-radius:10px;min-width:0;padding:14px;font-size:16px;flex:1;min-height:53px;width:100%}.microcopy{font-size:12px;color:var(--muted);margin-top:9px}
+.game{display:grid;grid-template-columns:254px minmax(0,1fr);min-height:calc(100vh - 85px)}.side{background:#09172bf0;border-right:1px solid #29415d;padding:22px 13px}.label{font-size:10px;text-transform:uppercase;letter-spacing:.19em;color:var(--muted);font-weight:950;margin:8px 10px 15px}.who{background:linear-gradient(135deg,#16434b,#153148);border:1px solid #3e8d89;border-radius:16px;padding:17px;margin-bottom:24px}.who b{font-size:18px;display:block}.who small{display:block;color:#a5d5d3;font-size:12px;margin-top:5px}.navBtn{width:100%;display:flex;gap:11px;text-align:left;padding:12px 10px;background:transparent;border:1px solid transparent;color:var(--soft);border-radius:12px;min-height:65px;margin-bottom:5px}.navBtn:hover{background:#183050}.navBtn.active{border-color:#39ddc889;background:#173c4b;color:#f5ffff}.navBtn.done{color:#bff9e5}.navBtn:disabled{opacity:.45}.navIcon{background:#243750;border-radius:10px;width:35px;height:35px;display:grid;place-items:center;font-weight:900;flex-shrink:0;font-size:12px}.navBtn.active .navIcon{background:var(--aqua);color:#031c2b}.navBtn.done .navIcon{background:#18513a;color:#9affc3}.navText strong{display:block;font-size:12px;line-height:1.35}.navText small{display:block;font-size:11px;margin-top:5px;line-height:1.4;color:var(--muted)}.sideHelp{padding:15px;border:1px solid #2d4863;border-radius:12px;background:#11263f;margin:25px 3px}.sideHelp b{font-size:13px}.sideHelp p{font-size:12px;color:var(--soft);margin-top:7px}.main{padding:clamp(22px,3.3vw,60px);min-width:0}.mainInner{max-width:1390px;margin:0 auto}.title{font-size:clamp(35px,3.6vw,61px);font-weight:1000;line-height:1.08;margin:14px 0 9px}.subtitle{color:var(--soft);max-width:980px;font-size:17px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}.sumBox{border:1px solid #2e4a69;background:#17263fdc;padding:16px;border-radius:14px}.sumBox b{font-size:28px;line-height:1.2;display:block}.sumBox small{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--soft);font-weight:900}.progress{height:9px;background:#233750;border:1px solid #446184;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--aqua),#9e9fff,var(--gold));transition:width .3s;width:0%}.missionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:25px}.missionCard{border:1px solid #385876;border-radius:20px;background:linear-gradient(150deg,#1c3555,#0f203a);padding:23px;min-height:245px;display:flex;flex-direction:column;position:relative;overflow:hidden}.missionCard::after{content:"";position:absolute;width:170px;height:170px;right:-65px;top:-60px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}.missionCard.done{border-color:#4cc8a879;background:linear-gradient(150deg,#19453e,#10273b)}.missionCard.locked{opacity:.55}.missionCard .top{display:flex;justify-content:space-between;color:var(--aqua);font-weight:900;letter-spacing:.14em;font-size:11px}.missionCard .icon{font-size:27px}.missionCard h3{font-size:24px;margin:28px 0 8px}.missionCard p{color:var(--soft);font-size:14px;flex:1}.missionCard .btn{min-height:46px;font-size:13px;margin-top:18px;align-self:flex-start}.learnCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.learnCard{border:1px solid #355573;background:#12243f;padding:17px;border-radius:15px;min-height:130px}.learnCard strong{color:#fff;font-size:15px;display:block;margin-bottom:6px}.learnCard p{color:var(--soft);font-size:13px}.panel{margin:22px 0 26px;border:1px solid #3e6886;border-radius:24px;overflow:hidden;background:linear-gradient(155deg,#172c4d,#0d1b32);box-shadow:0 28px 70px #04071477;position:relative}.panel:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--aqua),var(--violet),var(--pink));z-index:1}.panelTop{padding:22px 27px;border-bottom:1px solid #37516d;display:flex;justify-content:space-between;gap:13px;align-items:center}.panelTop b{font-size:13px;letter-spacing:.14em;color:var(--aqua);text-transform:uppercase}.panelTop span{font-size:12px;color:var(--soft)}.panelBody{padding:clamp(17px,2.1vw,33px)}.panelBody h3{font-size:clamp(23px,2vw,34px);margin:0 0 9px}.hint{color:var(--soft);font-size:14px;margin:0 0 20px}.challengeLabel{font-size:11px;color:var(--aqua);font-weight:950;letter-spacing:.16em;text-transform:uppercase}.skillPool{display:flex;flex-wrap:wrap;gap:11px;background:#0b1c33;border:1px dashed #4d7391;border-radius:14px;padding:17px;min-height:90px;margin-bottom:19px}.skillcard{touch-action:manipulation;border:1px solid #4c7c9a;color:#e9f8ff;background:#1d3c5b;border-radius:12px;padding:13px 16px;min-height:54px;max-width:100%;text-align:left;font-weight:800;font-size:15px;cursor:grab}.skillcard:hover{border-color:var(--aqua)}.skillcard.selected{background:#205856;border:2px solid var(--aqua);padding:12px 15px;box-shadow:0 0 15px var(--glow)}.dropgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.drop{border:2px dashed #3d6c87;border-radius:16px;background:#112642;color:#eff9ff;text-align:left;padding:18px;min-height:170px;width:100%;touch-action:manipulation}.drop:hover,.drop:focus-visible{border-color:var(--aqua);background:#163551}.drop.over{background:#1b5158;border-color:var(--aqua);transform:scale(1.012)}.drop strong{display:block;font-size:17px}.drop small{display:block;color:var(--soft);font-size:12px;margin:4px 0 13px}.settled{display:flex;flex-wrap:wrap;gap:6px}.settled span{background:#1b554c;border:1px solid #4ebf9c;color:#d4fff0;border-radius:8px;font-size:11px;font-weight:850;padding:6px 9px}.emptySlot{font-size:13px;color:#668ca6;font-weight:800;border:1px dashed #426881;border-radius:8px;padding:8px 11px;display:inline-block}.feedback{display:flex;gap:14px;align-items:flex-start;background:#12384a;border:1px solid #5ed6be8f;border-radius:15px;padding:15px 18px;margin-top:21px}.feedback.bad{border-color:#e8a07075;background:#462d37}.feedback .emoji{font-size:23px}.feedback strong{font-size:15px}.feedback p{font-size:14px;color:#d4e8ed;margin-top:3px}.missionFooter{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:18px 0 6px}.note{color:var(--muted);font-size:12px}.question{padding:20px;border:1px solid #3b628a;background:linear-gradient(120deg,#1b3a5f,#142948);border-radius:15px;margin:18px 0 20px}.question h3{font-size:clamp(20px,2vw,31px);line-height:1.25}.question small{display:block;color:var(--aqua);font-size:12px;font-weight:900;letter-spacing:.12em;margin-bottom:10px}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.option{color:#e8f6ff;text-align:left;border:1px solid #3d6285;background:#1a3555;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center;min-height:99px;font-weight:800;line-height:1.45}.option:hover{border-color:var(--aqua);background:#245074}.option.correct{border-color:#76f4b6;background:#1a5948}.option.wrong{border-color:#ffa1a1;background:#592d42}.option span.letter{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;color:var(--aqua);background:#284e71;font-size:12px}.option:disabled{opacity:1;cursor:default}.option:disabled:not(.correct):not(.wrong){opacity:.55}.stylegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stylebox{border:2px dashed #4b6990;background:#142d4b;padding:17px;border-radius:15px;min-height:210px;cursor:pointer}.stylebox:hover{border-color:var(--aqua)}.stylebox.over{border-color:var(--aqua);background:#1f4754}.stylebox h3{font-size:16px;line-height:1.3}.stylebox small{display:block;color:var(--soft);font-size:12px;margin:6px 0 13px}.scenarioPool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:19px}.scenario{border:1px solid #4a7095;background:#163250;color:#f2f7ff;border-radius:13px;padding:16px;text-align:left;min-height:98px;font-size:14px;line-height:1.45;font-weight:750;cursor:grab}.scenario:focus-visible,.scenario:hover{border-color:var(--aqua)}.scenario.selected{background:#1b4d5d;border:2px solid var(--aqua);padding:15px}.stylebox .settled{margin-top:7px}.stylebox .settled span{font-size:10px;line-height:1.4}.dialogue{border-left:5px solid var(--aqua);border-radius:0 15px 15px 0;background:#153c55;padding:23px 25px;margin:18px 0 23px}.dialogue b{display:block;color:var(--aqua);font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}.dialogue p{font-size:clamp(18px,1.45vw,24px);font-weight:750;line-height:1.5}.lesson{border:1px solid #4f6083;background:#172746;border-radius:13px;padding:16px 18px;margin:20px 0}.lesson h4{font-size:14px;color:var(--gold);margin:0 0 7px}.lesson p{font-size:14px;color:#d5e3f4}.resultBanner{background:linear-gradient(135deg,#21445a,#17274a);padding:32px;border:1px solid #488f93;border-radius:23px;margin:25px 0;position:relative;overflow:hidden}.resultBanner h2{font-size:clamp(32px,4vw,65px);margin:13px 0}.resultBanner p{max-width:850px;color:#d0e3f4}.resultBig{font-size:clamp(65px,7vw,120px);line-height:1.1;color:var(--aqua);font-weight:1000;letter-spacing:-.08em}.resultSplit{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:20px 0}.resultItem{border:1px solid #3c607f;padding:17px;border-radius:13px;background:#152946}.resultItem strong{font-size:27px;display:block}.resultItem small{color:var(--soft);font-size:11px}.guideGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:25px 0}.guideCard{padding:20px;border:1px solid #3e5c79;border-radius:16px;background:#152844}.guideCard h3{font-size:20px;margin-bottom:11px}.guideCard p,.guideCard li{font-size:14px;color:#d5e4f7}.guideCard li{margin-bottom:7px}.guideCard ul{padding-left:20px}.ratingRows{display:grid;gap:13px;margin:18px 0}.ratingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #365675;border-radius:13px;padding:13px 15px;background:#132941}.ratingRow b{display:block;font-size:15px}.ratingRow small{display:block;color:var(--soft);font-size:12px;max-width:600px}.ratingChoices{display:flex;gap:7px;flex-wrap:wrap}.rate{border:1px solid #466889;border-radius:10px;background:#1c3858;color:#d1e7fb;padding:9px 11px;min-height:46px;font-size:11px;font-weight:900}.rate.active{background:var(--aqua);color:#032033;border-color:var(--aqua)}.fieldgroup{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{width:100%;background:#10213b;color:#fff;border:1px solid #4b6786;padding:13px;border-radius:10px;min-height:52px}.fieldlabel{display:block;font-size:12px;color:var(--soft);font-weight:900;margin-bottom:7px}.textArea{width:100%;background:#0e2039;color:#f7fbff;border:1px solid #4b6786;border-radius:12px;padding:15px;min-height:100px;resize:vertical;margin-top:12px}.teacherTable{width:100%;border-collapse:collapse;margin:15px 0}.teacherTable td,.teacherTable th{border-bottom:1px solid #3a5773;padding:12px 13px;text-align:left;font-size:14px}.teacherTable th{color:var(--aqua);letter-spacing:.07em;font-size:11px;text-transform:uppercase}.miniPills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.miniPill{background:#1b3c59;border:1px solid #376181;color:#c0e4ff;font-size:11px;padding:7px 10px;border-radius:99px;font-weight:800}.footer{font-size:12px;color:#7290b1;margin:34px 0 15px}.toast{position:fixed;right:20px;bottom:20px;background:#13354c;border:1px solid #55d6bf;color:#f7fff9;padding:14px 19px;border-radius:13px;box-shadow:0 20px 60px #020713ab;z-index:70;max-width:520px;font-size:15px;font-weight:800}.toast[hidden]{display:none}.overlay{position:fixed;inset:0;background:#030b18d9;z-index:55;display:grid;place-items:center;padding:20px}.overlay[hidden]{display:none}.modal{background:#142942;border:1px solid #48769a;box-shadow:0 35px 100px #010715;border-radius:21px;padding:27px;max-width:740px;width:100%;max-height:90vh;overflow:auto}.modal h2{font-size:30px}.modal p{font-size:15px;color:var(--soft);margin-top:10px}.modal .btn{margin-top:18px}.countdown{font-variant-numeric:tabular-nums}.topToggle{margin-top:16px}.celebration{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.celebration i{position:absolute;top:-20px;width:7px;height:15px;animation:rain var(--sec,4s) linear forwards;background:var(--aqua)}@keyframes rain{to{transform:translateY(110vh) rotate(620deg);opacity:0}}@media(max-width:1180px){.intro{grid-template-columns:1.15fr .85fr}.art{min-height:320px}.game{grid-template-columns:215px minmax(0,1fr)}.side{padding:14px 7px}.main{padding:27px}.learnCards{grid-template-columns:1fr 1fr}.stylegrid{grid-template-columns:1fr}.stylebox{min-height:145px}}@media(max-width:810px){.head{position:relative;padding:10px 17px}.brand{min-width:0}.brandSub{display:none}.headRight .chip{display:none}.intro{grid-template-columns:1fr;padding:35px 20px}.art{height:250px;min-height:220px;grid-row:1;opacity:.6}.intro h1{font-size:clamp(50px,11vw,78px);margin:10px 0}.game{display:block}.side{display:none}.main{padding:25px 17px}.options,.dropgrid,.fieldgroup,.guideGrid{grid-template-columns:1fr}.scenarioPool,.missionGrid{grid-template-columns:1fr}.resultSplit,.summary{grid-template-columns:1fr 1fr}}@media(max-width:460px){.head{flex-wrap:wrap}.headRight{margin:0}.brandTitle{font-size:15px}.setupLast{flex-wrap:wrap}.setupLast .btn{width:100%}.intro{padding:21px 15px}.teamSetup{padding:13px}.teamOptions{grid-template-columns:1fr}.learnCards{grid-template-columns:1fr}.summary,.resultSplit{grid-template-columns:1fr 1fr}.option{min-height:77px}.panelTop{padding:16px}.panelBody{padding:17px}.missionFooter .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media print{body{background:white;color:#111}body:before,.head,.side,.btn,.iconbtn,.footer,.art,.celebration{display:none!important}.game,.main{display:block;padding:0} .shell{min-height:0}.guideCard,.resultBanner,.panel,.ratingRow{background:white!important;color:#111!important;box-shadow:none;break-inside:avoid}.subtitle,.guideCard p,.guideCard li,.fieldlabel,.rate,.resultBanner p{color:#333!important}.title{font-size:28px}.field,.textArea{color:#111!important;background:white!important}}
+
+/* Whiteboard sizing and studio artwork */
+:root {
+  --bg:#0a101e;
+  --line:#3a4f68;
+  --soft:#bbcadc;
+  --muted:#a0b3cc;
+  --aqua:#77efdb;
+  --glow:#64f4d421;
+}
+body.team-b { --aqua:#c5b4ff; --glow:#b9a4ff24; }
+body {
+  background:radial-gradient(ellipse at 88% -20%,#233857 0%,transparent 58%),
+    radial-gradient(ellipse at 12% 110%,#201d3b 0%,transparent 52%),var(--bg);
+}
+body:before { opacity:.58; }
+html { scroll-padding-top:94px; }
+#app h1:focus { outline:none; }
+.head { min-height:72px; padding-block:11px; background:#0b1525f2; }
+.brandIcon { width:38px; height:38px; border-radius:11px; }
+.brandTitle { font-size:16px; letter-spacing:.012em; }
+.brandSub { color:var(--muted); }
+.chip { font-weight:700; }
+.headTeam { max-width:20ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:block; }
+.iconbtn, .btn.small { min-height:44px; }
+.iconbtn { font-weight:740; }
+.btn { min-height:54px; font-weight:820; }
+.btn.primary {
+  background:var(--aqua);
+  color:#061b26;
+  box-shadow:0 7px 26px var(--glow);
+}
+.btn.ghost { border-color:#58728e; }
+button:focus-visible { z-index:1; }
+.intro {
+  min-height:calc(100vh - 72px);
+  padding:clamp(28px,4vw,64px);
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(24px,5vw,82px);
+}
+.intro h1 {
+  font-size:clamp(58px,6.3vw,106px);
+  line-height:.93;
+  font-weight:900;
+  letter-spacing:-.075em;
+  margin:23px 0 21px;
+}
+.outlineText { color:var(--aqua); -webkit-text-stroke:0; }
+.introLead { color:#e2ebf7; font-size:clamp(18px,1.53vw,24px); max-width:48ch; }
+.introDesc { margin-top:14px; max-width:56ch; color:var(--soft); }
+.heroStats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:21px 0; }
+.stat { min-width:0; padding:12px 11px; background:#111c2e; border-color:#324761; }
+.stat b { font-size:23px; }
+.stat small { font-size:10px; letter-spacing:.04em; margin-top:6px; }
+.teamSetup {
+  padding:17px;
+  background:linear-gradient(116deg,#192c43,#152138 75%);
+  border-color:#3a5671;
+  box-shadow:0 22px 45px #03060d50;
+}
+.teamTile { background:#111f34; min-height:55px; padding:9px 12px; }
+.teamTile[data-selected=true] {
+  background:color-mix(in srgb,var(--aqua) 12%,#112439);
+  box-shadow:none;
+}
+.teamTile .logo { width:34px; height:34px; }
+.microcopy { color:var(--muted); }
+.art {
+  position:relative; display:grid; place-items:center;
+  width:100%;
+  min-height:0;
+  height:auto;
+  aspect-ratio:.98;
+  grid-row:auto;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:28px;
+  border:1px solid #4b638077;
+  background:
+    radial-gradient(ellipse at 48% 56%,color-mix(in srgb,var(--aqua) 24%,transparent),transparent 52%),
+    linear-gradient(151deg,#172944,#101828 67%,#141c2b);
+}
+.art:before {
+  width:85%; height:auto; aspect-ratio:1; filter:none;
+  border:1px solid #b4cee736;
+  box-shadow:0 0 0 26px #aec7ec08,0 0 0 70px #aec7ec06, inset 0 0 120px #7ab5fc18;
+  background:repeating-radial-gradient(circle,transparent 0 26px,#b7dcfb12 27px 28px);
+}
+.art:after {
+  content:""; position:absolute; inset:15px; z-index:2; pointer-events:none;
+  background:
+    linear-gradient(var(--aqua),var(--aqua)) left top / 21px 1px,
+    linear-gradient(var(--aqua),var(--aqua)) left top / 1px 21px,
+    linear-gradient(var(--aqua),var(--aqua)) right top / 21px 1px,
+    linear-gradient(var(--aqua),var(--aqua)) right top / 1px 21px,
+    linear-gradient(var(--aqua),var(--aqua)) left bottom / 21px 1px,
+    linear-gradient(var(--aqua),var(--aqua)) left bottom / 1px 21px,
+    linear-gradient(var(--aqua),var(--aqua)) right bottom / 21px 1px,
+    linear-gradient(var(--aqua),var(--aqua)) right bottom / 1px 21px;
+  background-repeat:no-repeat;
+  opacity:.64;
+}
+.clapper {
+  position:relative; width:64%; aspect-ratio:1.24; transform:rotate(-10deg) translateY(8%);
+  filter:drop-shadow(12px 24px 22px #020812bd);
+}
+.slate {
+  position:absolute; inset:0;
+  border:1px solid #93aabe; border-radius:6% 6% 9% 9%;
+  background:linear-gradient(142deg,#405b74,#1a2b3e 42%,#0d1725);
+  box-shadow:inset 0 0 0 5px #09131c7d,inset 0 0 0 6px #92c7e541,inset 0 18px 40px #7ac6f730;
+}
+.slate:after {
+  content:""; position:absolute; left:9%; right:9%; bottom:12%; height:13%; opacity:.7;
+  background:repeating-linear-gradient(90deg,#a6c1d650 0 1px,transparent 1px 22%),
+    linear-gradient(#a6c1d650,#a6c1d650) top / 100% 1px no-repeat;
+}
+.clap-top, .clap-edge {
+  position:absolute; left:0; top:0; width:100%; height:16%; z-index:2;
+  border-radius:8px 8px 4px 4px;
+  border:1px solid #bfd6dd99;
+  background:linear-gradient(0deg,#0307132e,#ffffff29),
+    repeating-linear-gradient(125deg,#152237 0 10%,#b2d9dd 10% 20%);
+}
+.clap-top {
+  transform:translateY(-102%) rotate(-15deg);
+  transform-origin:left bottom;
+  background:linear-gradient(0deg,#03071334,#ffffff28),
+    repeating-linear-gradient(125deg,#142235 0 10%,var(--aqua) 10% 20%);
+}
+.clap-pin {
+  position:absolute; width:5%; aspect-ratio:1; top:2%; left:3%; z-index:3;
+  border-radius:50%; border:1px solid #e7fffb; background:#294759;
+}
+.slate-lens {
+  position:absolute; width:35%; aspect-ratio:1; top:25%; left:32.5%; z-index:1;
+  border-radius:50%; border:1px solid #bfddec;
+  background:radial-gradient(ellipse at 36% 30%,#edffffae,transparent 22%),
+    radial-gradient(circle at 66% 68%,#bdb2ffb0,transparent 18%),
+    radial-gradient(circle,#122648 15%,#285c80 20%,#6c9fbc 24%,#244162 32%,#0a152c 48%,
+      #89cfd1 49%,#0e2031 52%,#293d54 62%,#171e28 72%);
+  box-shadow:0 0 30px var(--glow),0 0 0 5px #101b27,0 0 0 6px #a3c0d179;
+}
+.game { grid-template-columns:242px minmax(0,1fr); }
+.side { padding:20px 12px; }
+.who, .navBtn.active { border-color:color-mix(in srgb,var(--aqua) 52%,#253c55); }
+.who { background:color-mix(in srgb,var(--aqua) 13%,#11223b); overflow-wrap:anywhere; }
+.who small { color:var(--soft); }
+.navText strong { font-size:14px; }
+.navText small, .sideHelp p { font-size:12px; }
+.navBtn:disabled, .missionCard.locked { opacity:1; }
+.navBtn:disabled { color:var(--muted); }
+.missionCard.locked { background:#121e31; border-color:#344a61; }
+.missionCard .btn:disabled { opacity:1; color:var(--muted); }
+.main { padding:clamp(22px,3vw,50px); }
+.title { overflow-wrap:anywhere; }
+.summary { margin:20px 0; }
+.sumBox { background:#152337; }
+.missionCard { min-height:206px; background:linear-gradient(150deg,#1b304b,#111e32); }
+.missionCard h3 { margin-top:14px; }
+.missionCard p { font-size:16px; }
+.learnCard { min-height:0; }
+.learnCard strong, .drop strong { font-size:17px; }
+.learnCard p, .hint { font-size:15px; }
+.panel { background:linear-gradient(155deg,#182940,#101d31); }
+.panelTop { background:#0f1e32; }
+.panelTop span { font-size:13px; }
+.skillcard, .scenario { font-size:17px; user-select:none; }
+.skillcard[draggable], .scenario[draggable] { touch-action:none; }
+.skillcard.selected, .scenario.selected, .drop.over, .stylebox.over {
+  background:color-mix(in srgb,var(--aqua) 22%,#182941);
+  border-color:var(--aqua);
+}
+.scenario { min-height:82px; }
+.drop, .stylebox { text-align:left; color:var(--txt); }
+.drop { min-height:124px; }
+.stylebox { min-height:112px; }
+.drop small, .stylebox small { font-size:13px; }
+.settled span, .stylebox .settled span { font-size:12px; }
+.emptySlot { color:var(--soft); }
+.note { font-size:14px; }
+.answerState { display:block; margin-top:5px; font-size:13px; font-weight:750; }
+.feedback { scroll-margin:18px 0; }
+.matchBoard { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); gap:16px; align-items:start; }
+.matchBoard .stylegrid { grid-template-columns:1fr; }
+.dragPreview {
+  position:fixed; top:0; left:0; z-index:80; pointer-events:none; max-width:min(270px,80vw);
+  margin:0; padding:9px 12px; border:2px solid var(--aqua); border-radius:10px;
+  color:var(--txt); background:#19314a; box-shadow:0 6px 20px #03060f91; font-size:14px;
+}
+.mobileControls { display:none; }
+.ratingRow small, .rate { font-size:14px; }
+.rate { min-height:48px; }
+.ratingChoices { flex-wrap:wrap; }
+.modal { overscroll-behavior:contain; }
+.printNotes { display:none; }
+.footer { color:var(--muted); }
+
+@media(max-width:1180px) {
+  .art { min-height:0; }
+  .game { grid-template-columns:210px minmax(0,1fr); }
+  .head { gap:12px; padding-inline:22px; }
+  .matchBoard { display:block; }
+}
+@media(max-width:980px) {
+  .intro { grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:25px; }
+  .intro h1 { font-size:clamp(53px,7.7vw,80px); }
+  .facilitatorChip { display:none; }
+}
+@media(max-width:810px) {
+  html { scroll-padding-top:10px; }
+  .intro { display:flex; flex-direction:column; align-items:stretch; padding:26px 17px; }
+  .introText { width:100%; }
+  .intro h1 { font-size:clamp(52px,10vw,73px); }
+  .art { width:min(100%,510px); align-self:center; height:auto; aspect-ratio:1.45; opacity:1; }
+  .clapper { width:48%; }
+  .game { display:block; }
+  .side { display:block; padding:10px 17px; border-right:0; border-bottom:1px solid var(--line); }
+  .sideContent { display:none; padding-top:12px; }
+  .side[data-expanded=true] .sideContent { display:block; }
+  .mobileControls { display:flex; gap:8px; flex-wrap:wrap; }
+  .mobileControls .iconbtn { flex:1 1 auto; }
+  .head { padding:10px 17px; }
+  .headRight { gap:7px; }
+  .introDesc { margin-top:10px; }
+  .main { padding:24px 17px; }
+}
+@media(min-width:811px) and (max-height:800px) {
+  .intro { padding-block:25px; }
+  .intro h1 { font-size:clamp(52px,6vw,93px); margin-block:16px; }
+  .heroStats { margin-block:16px; }
+  .art { width:min(100%,calc((100vh - 125px) * .98)); justify-self:center; }
+}
+@media(max-width:460px) {
+  .introText { display:flex; flex-direction:column; }
+  .teamSetup { margin-top:18px; }
+  .heroStats { order:1; margin-bottom:0; }
+  .clapper { width:43%; transform:rotate(-10deg) translateY(12%); }
+  .intro h1 { font-size:clamp(44px,11vw,54px); }
+  .brand { gap:8px; }
+  .brandTitle { font-size:14px; }
+  .teamOptions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .teamTile { padding:8px; font-size:13px; }
+  .heroStats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .panelTop { align-items:flex-start; flex-wrap:wrap; }
+  .teacherTable td, .teacherTable th { padding:9px 7px; overflow-wrap:anywhere; }
+}
+@media print {
+  .overlay, .toast, .dragPreview { display:none!important; }
+  .eyebrow, .panelTop b, .teacherTable th, .resultBig, .emptySlot { color:#173049!important; }
+  .panel, .panelTop, .resultItem, .sumBox, .guideCard, .lesson, .resultBanner, .miniPill, .ratingRow {
+    background:#fff!important; box-shadow:none; border-color:#a9b5c1; color:#111!important;
+  }
+  .panel { break-inside:auto; overflow:visible; }
+  .teacherTable tr, .ratingRow, .resultItem { break-inside:avoid; }
+  .mainInner { width:100%; max-width:none; }
+  .sumBox small, .resultItem small, .lesson p, .lesson h4, .note, .panelTop span, .ratingRow small {
+    color:#344251!important;
+  }
+  .eyebrow:before, .panel:before { display:none; }
+  .rate.active { border:2px solid #243b50; }
+  .textArea, .observerReflection > .fieldlabel { display:none; }
+  .printNotes { display:block; }
+  .printNotes p { white-space:pre-wrap; margin:4px 0 12px; overflow-wrap:anywhere; }
+}
+
+/* Optional classroom score sharing */
+body[data-linked-team="a"] #teamB,
+body[data-linked-team="b"] #teamA { display:none; }
+body[data-linked-team] .teamOptions { grid-template-columns:1fr; }
+.scorePanel .scoreLinks { display:grid; gap:8px; margin:14px 0; }
+.scorePanel .scoreLink label { display:block; font-size:13px; font-weight:760; color:var(--soft); margin-bottom:3px; }
+.scorePanel .scoreLink > div { display:flex; gap:8px; align-items:center; }
+.scorePanel .scoreLink input { min-height:44px; padding:8px 10px; font-size:13px; }
+.scorePanel .scoreLink button { margin:0; flex:none; }
+.scorePanel .scoreResults { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.scorePanel .scoreTeam { padding:12px; min-width:0; }
+.scorePanel .scoreTeam h3 { margin-bottom:5px; }
+.scorePanel .scoreTeam p { margin-top:4px; }
+.scorePanel .scoreTeam ul { list-style:none; padding:0; margin:8px 0 0; }
+.scorePanel .scoreTeam li {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px;
+  border-top:1px solid var(--line); padding:5px 0; font-size:13px; color:var(--soft);
+}
+.scoreStatus { color:var(--aqua); font-size:13px; font-weight:740; }
+@media(max-width:540px) {
+  .scorePanel .scoreResults { grid-template-columns:1fr; }
+}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <div class="brand">
-        <div class="mark" aria-hidden="true">▶</div>
-        <div><span class="eyebrow">West London College · Creative Media</span><b>The Teamwork Studio</b></div>
-      </div>
-      <div class="headerActions">
-        <span id="connection" class="chip" hidden></span>
-        <button id="fullscreen" class="secondary" aria-label="Toggle fullscreen" hidden>Fullscreen</button>
-        <button id="home" class="secondary" hidden>Home</button>
-      </div>
-    </header>
-    <main id="app"><p>Loading the Teamwork Studio…</p></main>
-    <noscript>Enable JavaScript to use the Teamwork Studio.</noscript>
-    <footer><span>Donald Polson · Creative Media</span><span>Team activity · No learner names</span></footer>
-  </div>
-  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+<div class="shell" id="app"></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div class="overlay" id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div></div>
+<div class="celebration" id="celebration" aria-hidden="true"></div>
+<script>
+'use strict';
+const $=(q,root=document)=>root.querySelector(q), $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+const ESC=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const MISSIONS=[
+ {name:'Build your crew',slug:'Teamwork skills',desc:'Sort 12 essential teamwork skills into four departments.',icon:'✥',tag:'01',points:150},
+ {name:'Who leads the set?',slug:'Leadership styles',desc:'Decode authoritarian, democratic and delegative leadership.',icon:'◈',tag:'02',points:150},
+ {name:'Director detective',slug:'Style matching',desc:'Match nine Creative Media situations to the right style.',icon:'▧',tag:'03',points:150},
+ {name:'Conflict cut!',slug:'Conflict resolution',desc:'Handle three team tensions without making things worse.',icon:'⚡',tag:'04',points:150}
+];
+const SKILLS=[
+ {id:'c1',label:'Listen without interrupting',cat:'communication',why:'Listening helps teammates understand one another.'},
+ {id:'r1',label:'Deliver your script on time',cat:'reliability',why:'Keeping deadlines makes production schedules predictable.'},
+ {id:'p1',label:'Stay calm during disagreement',cat:'resolution',why:'A calm response helps de-escalate tension.'},
+ {id:'i1',label:'Invite quieter members to contribute',cat:'respect',why:'Everyone should have a fair chance to participate.'},
+ {id:'c2',label:'Give clear production updates',cat:'communication',why:'Updates prevent confusion about tasks and deadlines.'},
+ {id:'i2',label:'Give feedback without humiliating anyone',cat:'respect',why:'Respectful feedback protects confidence and dignity.'},
+ {id:'r2',label:'Own up if you miss a deadline',cat:'reliability',why:'Accountability makes it easier to repair trust.'},
+ {id:'p2',label:'Agree an action plan after a dispute',cat:'resolution',why:'A shared plan converts frustration into progress.'},
+ {id:'c3',label:'Ask questions before assuming',cat:'communication',why:'Clarifying questions avoid misunderstandings.'},
+ {id:'r3',label:'Complete the task you accepted',cat:'reliability',why:'Reliable contribution keeps work fair.'},
+ {id:'i3',label:'Value different creative ideas',cat:'respect',why:'Respect for varied ideas improves inclusion and originality.'},
+ {id:'p3',label:'Separate the problem from the person',cat:'resolution',why:'Discussing a behaviour or task avoids personal attacks.'}
+];
+const CATEGORIES=[
+ {id:'communication',title:'Communication',desc:'How we share, listen and understand'},
+ {id:'reliability',title:'Reliability & accountability',desc:'How we contribute and follow through'},
+ {id:'respect',title:'Respect & inclusion',desc:'How we treat others on the team'},
+ {id:'resolution',title:'Conflict resolution',desc:'How we address tension constructively'}
+];
+const STYLES=[
+ {id:'authoritarian',name:'Authoritarian',desc:'Leader directs decisions and assigns tasks. Consultation is limited.',tag:'CONTROL'},
+ {id:'democratic',name:'Democratic',desc:'Leader invites input, discusses options and supports a group decision.',tag:'VOICE'},
+ {id:'delegative',name:'Delegative / laissez-faire',desc:'Leader gives capable members space and responsibility to decide how to work.',tag:'AUTONOMY'}
+];
+const QUESTIONS=[
+ {q:'Who usually makes the key decisions in an authoritarian leadership style?',opts:['The leader, with limited group input','Every team member through discussion','Independent specialists without direction','Only the person who edits the final film'],a:0,why:'Authoritarian leadership concentrates decisions with the leader. This is different from bullying or humiliation.'},
+ {q:'A production leader invites ideas from all crew members and facilitates a shared decision. Which style?',opts:['Delegative / laissez-faire','Authoritarian','Democratic','None of these styles'],a:2,why:'Democratic leadership seeks participation and shared input.'},
+ {q:'Which style typically gives experienced team members the most independence over how to carry out tasks?',opts:['Authoritarian','Delegative / laissez-faire','Democratic','Humiliating leadership'],a:1,why:'Delegative leadership gives capable teammates autonomy while maintaining appropriate accountability.'},
+ {q:'A deadline is minutes away. The director makes a quick call on the final shot order. Which style best describes that decision?',opts:['Democratic','Delegative / laissez-faire','Authoritarian','No leadership'],a:2,why:'A quick leader-led decision is authoritarian in style; it can sometimes be useful for urgent coordination.'},
+ {q:'Which statement about leadership styles is MOST accurate?',opts:['Democratic always means no leader','Delegative means nobody has responsibility','Authoritarian always involves insulting teammates','Different situations may benefit from different styles'],a:3,why:'No single leadership style fits every task. Effective teams adapt while maintaining respect and accountability.'},
+ {q:'A group leader mocks a member for making a mistake. How should you classify the humiliation?',opts:['A normal requirement of authoritarian leadership','Unacceptable behaviour, not a leadership style','A positive example of delegative leadership','The best way to build respect'],a:1,why:'Humiliating someone is unacceptable. A decisive leader can still communicate respectfully.'}
+];
+const SCENARIOS=[
+ {id:'s1',text:'The film director announces the storyboard and assigns roles without discussion.',cat:'authoritarian',why:'The leader makes decisions and gives direct instructions.'},
+ {id:'s2',text:'The team pitches film openings and decides together which concept to produce.',cat:'democratic',why:'The team shares ideas and contributes to the decision.'},
+ {id:'s3',text:'The editor is trusted to choose the cutting style and present a finished draft.',cat:'delegative',why:'The specialist receives autonomy over how the task is done.'},
+ {id:'s4',text:'The producer sets the filming schedule alone and tells everyone their call time.',cat:'authoritarian',why:'Decisions are directed from the leader.'},
+ {id:'s5',text:'The group discusses two poster designs, listens to everyone and votes.',cat:'democratic',why:'Members contribute to a shared creative choice.'},
+ {id:'s6',text:'Each camera operator chooses their shot composition within an agreed brief.',cat:'delegative',why:'The group has boundaries but members make task-level decisions.'},
+ {id:'s7',text:'The director selects the interview questions and tells presenters exactly what to ask.',cat:'authoritarian',why:'The leader directly determines the working method.'},
+ {id:'s8',text:'Before allocating editing roles, a coordinator asks what each person prefers.',cat:'democratic',why:'Decision-making includes member input.'},
+ {id:'s9',text:'The sound designer handles the audio independently, then reports progress at check-in.',cat:'delegative',why:'Autonomy is combined with agreed accountability.'}
+];
+const CONFLICTS=[
+ {name:'The missing script',tag:'STUDENT NOT PULLING THEIR WEIGHT',who:'Sam, production teammate',quote:'“I said I would write the script, but I just never got round to it. Everyone is making such a big deal of it.”',qs:[
+  {prompt:'You are another member of the team. What is the best first response?',opts:['“You are lazy. We should kick you out.”','“Can we talk about what prevented you from completing it and what happens next?”','“Never mind. I will do your work every time.”'],a:1,why:'Ask calmly what happened, identify the impact and move towards accountability rather than personal attacks.'},
+  {prompt:'The group needs a practical next step. What should happen?',opts:['Assign clear remaining tasks, deadlines and an agreed check-in','Ignore the missing script and hope someone fixes it','Complain about Sam to other students behind their back'],a:0,why:'A fair, explicit action plan and check-in reduce the chance of repeated problems.'}
+ ]},
+ {name:'The humiliating director',tag:'BOSSY / HUMILIATING TEAMMATE',who:'Ari, self-appointed director',quote:'“That camera angle is rubbish. Honestly, do you even know what you are doing?”',qs:[
+  {prompt:'Ari criticises another student in front of the group. What is the most constructive intervention?',opts:['“Ari, stop being a bully. You are terrible at this too.”','Stay silent so nobody gets annoyed with you','“Let’s keep feedback specific and respectful. What could improve this shot?”'],a:2,why:'Set a respectful boundary and redirect towards specific, actionable feedback.'},
+  {prompt:'Ari continues controlling every task. Which next step best supports the team?',opts:['Let Ari make all decisions because confident people know best','Agree decision roles, ground rules and a way for everyone to contribute','Tell the others to secretly ignore Ari'],a:1,why:'Clarifying roles and communication ground rules protects participation without escalating conflict.'}
+ ]},
+ {name:'The overworked teammate',tag:'FRUSTRATED / DOING EVERYTHING',who:'Margo, production teammate',quote:'“I wrote the script, made the storyboard and organised filming. Nobody does anything! I’m fed up.”',qs:[
+  {prompt:'Margo vents to you about other team members. What do you say?',opts:['“I can see you’re overwhelmed. What feels most urgent to sort out?”','“You’re right. Everyone else is useless.”','“Calm down. You’re overreacting.”'],a:0,why:'Validate the feeling without endorsing insults or dismissing the frustration.'},
+  {prompt:'What is the best follow-up to reduce pressure and help the project succeed?',opts:['Promise that Margo will not have to work again','Keep the complaint between you and avoid the team','Bring the team together to allocate tasks fairly and agree check-ins'],a:2,why:'Fair task distribution and regular progress updates turn a complaint into a constructive resolution.'}
+ ]}
+];
+const RUBRIC=[
+ ['Active listening','Did they listen and ask useful questions?'],
+ ['Calm response','Did they avoid escalating the disagreement?'],
+ ['Respect and inclusion','Did they challenge humiliation and invite viewpoints?'],
+ ['Empathy','Did they acknowledge the other person’s feelings?'],
+ ['Fair action plan','Did they agree responsibilities and realistic deadlines?'],
+ ['Follow-up','Did they propose a check-in or way to review progress?']
+];
+const scoreParams = new URLSearchParams(location.hash.slice(1));
+const isScoreToken = (value) => typeof value === 'string' &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+const board = scoreParams.get('team');
+const joinToken = scoreParams.get('join');
+const reviewFromLink = isScoreToken(scoreParams.get('review')) ? scoreParams.get('review') : null;
+const linkedTeam = ['a', 'b'].includes(board) && isScoreToken(joinToken)
+  ? { id: board, token: joinToken } : null;
+if (linkedTeam) document.body.dataset.linkedTeam = linkedTeam.id;
+const KEY = 'wlc_teamwork_studio_v1' + (linkedTeam ? ':' + linkedTeam.token : '');
+function blank(){return {team:'a',name:'Studio A',screen:'intro',focus:0,progress:[{placed:[],selected:null,wrong:{},points:0,notice:''},{idx:0,locked:false,answer:null,points:0},{placed:[],selected:null,wrong:{},points:0,notice:''},{idx:0,locked:false,answer:null,points:0}],done:[false,false,false,false],observer:{student:'',scenario:'The missing script',ratings:{},good:'',improve:'',would:'',notes:''},elapsed:0,runSince:null,muted:false,teacherOpen:false,started:false}};
+function getState(){try{let obj=JSON.parse(localStorage.getItem(KEY)||'{}');return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {}}catch(e){return {}}}
+let states = getState();
+let current = null;
+let screenIntroTeam = linkedTeam?.id || 'a';
+let introName = null;
+let soundContext;
+let modalTrigger;
+let modalOpen = false;
+let mobileOpen = false;
+function keep() {
+  if (!current) return;
+  states[current.team] = current;
+  const snapshot = { ...current, elapsed: timeSpent(), runSince: null };
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...states, [current.team]: snapshot }));
+  } catch {
+    // Progress remains available in memory when file storage is blocked.
+  }
+  queueScore();
+}
+function restore(team, name) {
+  const stored = states[team];
+  const base = blank();
+  const savedProgress = stored?.progress;
+  const valid = stored?.started && Array.isArray(stored.done) && stored.done.length === 4 &&
+    Array.isArray(savedProgress) && savedProgress.length === 4 &&
+    Array.isArray(savedProgress[0]?.placed) && Array.isArray(savedProgress[2]?.placed) &&
+    [1, 3].every((i) => Number.isInteger(savedProgress[i]?.idx) && savedProgress[i].idx >= 0 && savedProgress[i].idx < 6);
+  current = { ...base, ...(valid ? stored : {}), team, name, started: true, runSince: null };
+  current.observer = { ...base.observer, ...current.observer };
+  current.observer.ratings ||= {};
+  if (!Number.isFinite(current.elapsed) || current.elapsed < 0) current.elapsed = 0;
+  if (!['hub','mission','observer','teacher','results'].includes(current.screen)) current.screen = 'hub';
+  if (current.screen === 'mission' && ![0,1,2,3].includes(current.focus)) current.screen = 'hub';
+  keep();
+}
+function timeSpent(){if(!current)return 0;return (current.elapsed||0)+(current.runSince?Math.floor((Date.now()-current.runSince)/1000):0)}
+function clockText(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function pts(i){return Math.min(150,Math.round(current.progress[i].points||0))}
+function total(){return current.progress.reduce((sum,_,i)=>sum+pts(i),0)}
+function completed(){return current.done.filter(Boolean).length}
+function clockStart(){if(current&&!current.runSince){current.runSince=Date.now();keep()}}
+function clockPause(){if(current&&current.runSince){current.elapsed=timeSpent();current.runSince=null;keep()}}
+function escClass(){return current?.team==='b'?'B':'A'}
+function playTone(ok=true){if(!current||current.muted)return;try{soundContext=soundContext||new (window.AudioContext||window.webkitAudioContext)();let t=soundContext.currentTime;[0,1].forEach(i=>{const o=soundContext.createOscillator(),g=soundContext.createGain();o.type='sine';o.frequency.value=(ok?620:230)+(ok?i*210:i*90);o.connect(g);g.connect(soundContext.destination);g.gain.setValueAtTime(.0001,t+i*.08);g.gain.exponentialRampToValueAtTime(.045,t+i*.08+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.08+.12);o.start(t+i*.08);o.stop(t+i*.08+.13)})}catch(e){}}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,3100)}
+function confetti(){const box=$('#celebration');box.innerHTML='';for(let i=0;i<75;i++){let el=document.createElement('i');el.style.left=(Math.random()*100)+'%';el.style.background=['#40e4d0','#b69eff','#ffc279','#ffffff','#ff87a4'][i%5];el.style.animationDelay=Math.random()*.8+'s';el.style.setProperty('--sec',(3+Math.random()*2)+'s');box.appendChild(el)}setTimeout(()=>box.innerHTML='',6500)}
+function header(){return `<header class="head"><div class="brand"><div class="brandIcon">✳</div><div><div class="brandTitle">THE TEAMWORK STUDIO</div><div class="brandSub">WEST LONDON COLLEGE · ART & MEDIA</div></div></div><div class="headRight"><span class="chip facilitatorChip"><i class="dot"></i> DONALD POLSON · FACILITATOR</span>${current?`<span class="chip headTeam" title="${ESC(current.name)}">TEAM ${escClass()} · ${ESC(current.name)}</span><span class="chip countdown" id="liveClock">${clockText(timeSpent())}</span><button class="iconbtn" data-action="sound">${current.muted?'◌ SOUND OFF':'♫ SOUND ON'}</button><button class="iconbtn" data-action="fullscreen">${document.fullscreenElement ? 'EXIT FULLSCREEN' : '⛶ FULLSCREEN'}</button>${linkedTeam ? '<span class="scoreStatus" role="status" data-score-status>' + scoreStatus + '</span>'
+  : '<button class="iconbtn" data-action="switch-team">SWITCH TEAM</button>'}`:''}${!linkedTeam ? '<button class="iconbtn" data-action="teacher-scores">Teacher scores</button>' : ''}
+  <button class="iconbtn" data-action="help">? GUIDE</button></div></header>`}
+function footer(){return `<footer class="footer">Designed for Donald Polson · Creative Media / Talented Teamwork · Ealing Immersive Room · 2 December 2026 · WLC Digital Learning</footer>`}
+function intro(){return `<main class="intro"><div class="introText"><div class="eyebrow">CREATIVE MEDIA / TALENTED TEAMWORK</div><h1>The <span class="outlineText">Teamwork</span><br>Studio.</h1><p class="introLead">Great productions need more than talent. Can your crew lead, collaborate and solve conflict under pressure?</p><p class="introDesc">Four fast-paced, touch-first challenges for two teams on two interactive whiteboards. Match, sort, decide and earn the right to call “that's a wrap”.</p><div class="heroStats"><div class="stat"><b>04</b><small>Playable challenges</small></div><div class="stat"><b>600</b><small>Available points</small></div><div class="stat"><b>25<span style="font-size:15px">min</span></b><small>Recommended</small></div><div class="stat"><b>2×4</b><small>Students on IWBs</small></div></div><div class="teamSetup"><div class="teamSetupLabel">${linkedTeam ? 'This whiteboard is Team ' + linkedTeam.id.toUpperCase() : "Choose this whiteboard's team"}</div><div class="teamOptions"><button class="teamTile" id="teamA" data-team="a" aria-pressed="${screenIntroTeam==='a'}" data-selected="${screenIntroTeam==='a'}"><span class="logo">A</span><span>TEAM A <small style="display:block;color:#9bb9cb">IWB 1</small></span></button><button class="teamTile b" id="teamB" data-team="b" aria-pressed="${screenIntroTeam==='b'}" data-selected="${screenIntroTeam==='b'}"><span class="logo">B</span><span>TEAM B <small style="display:block;color:#9bb9cb">IWB 2</small></span></button></div><div class="setupLast"><input class="input" id="teamName" maxlength="35" aria-label="Team name" placeholder="Enter team name" value="${ESC(introName|| (screenIntroTeam==='a'?'Studio A':'Studio B'))}"><button class="btn primary" data-action="start">${states[screenIntroTeam]?.started?'CONTINUE GAME →':'START THE CHALLENGE →'}</button></div><div class="microcopy">${linkedTeam ? 'Your game is saved on this board. Your teacher can see points and mission progress.' : 'Progress is stored on this device. Use Teacher scores to share it between boards.'}</div></div></div><div class="art" aria-hidden="true"><div class="clapper"><div class="slate"></div><div class="slate-lens"></div><div class="clap-edge"></div><div class="clap-top"></div><div class="clap-pin"></div></div></div></main>`}
+function side(){return `<aside class="side" data-expanded="${mobileOpen}"><div class="mobileControls"><button class="iconbtn" data-action="hub">Mission control</button><button class="iconbtn" data-action="mobile-menu" aria-controls="side-content" aria-expanded="${mobileOpen}">Missions &amp; tools</button></div><div id="side-content" class="sideContent"><div class="label">YOUR PRODUCTION CREW</div><div class="who"><b>${ESC(current.name)}</b><small>IWB ${current.team==='a'?'1':'2'} · team of 4</small><small>${total()} / 600 points</small></div><div class="label">THE FOUR CHALLENGES</div><button class="navBtn ${current.screen==='hub'?'active':''}" data-action="hub"><span class="navIcon">⌂</span><span class="navText"><strong>Mission control</strong><small>Overview & scores</small></span></button>${MISSIONS.map((m,i)=>`<button class="navBtn ${current.screen==='mission'&&current.focus===i?'active':''} ${current.done[i]?'done':''}" data-action="mission" data-i="${i}" ${i>completed()&&!current.done[i]?'disabled':''}><span class="navIcon">${current.done[i]?'✓':m.tag}</span><span class="navText"><strong>${m.name}</strong><small>${m.slug} · ${pts(i)} / 150</small></span></button>`).join('')}<div class="label" style="margin-top:20px">USEFUL TOOLS</div><button class="navBtn ${current.screen==='observer'?'active':''}" data-action="observer"><span class="navIcon">◎</span><span class="navText"><strong>Watch & Coach</strong><small>Peer observation scorecard</small></span></button><button class="navBtn ${current.screen==='teacher'?'active':''}" data-action="teacher"><span class="navIcon">▣</span><span class="navText"><strong>Facilitator notes</strong><small>Answers and timings</small></span></button><div class="sideHelp"><b>HOW TO PLAY</b><p>Tap a card, then tap a box. Or drag it using touch or mouse. Complete each challenge to unlock the next.</p></div></div></aside>`}
+function wrap(body){return `${header()}<div class="game">${side()}<main class="main"><div class="mainInner">${body}${footer()}</div></main></div>`}
+function hub(){return `<div class="eyebrow">PRODUCTION CONTROL / ${ESC(current.name).toUpperCase()}</div><h1 class="title">Your crew. Your call.</h1><p class="subtitle">Take on Donald Polson's four Creative Media team challenges. Discuss each answer before one teammate makes the final selection on the IWB.</p><div class="summary"><div class="sumBox"><b>${completed()} / 4</b><small>Missions complete</small></div><div class="sumBox"><b>${total()} / 600</b><small>Team points</small></div><div class="sumBox"><b id="hubTime">${clockText(timeSpent())}</b><small>Time elapsed</small></div><div class="sumBox"><b>${Math.round(total()/6)}%</b><small>Available points earned</small></div></div><div class="progress"><div style="width:${completed()*25}%"></div></div><div class="missionGrid">${MISSIONS.map((m,i)=>{const locked=i>completed()&&!current.done[i];return `<article class="missionCard ${locked?'locked':''} ${current.done[i]?'done':''}"><div class="top"><span>MISSION ${m.tag} / 04</span><span class="icon">${m.icon}</span></div><h3>${m.name}</h3><p>${m.desc}</p><button class="btn ${locked?'ghost':current.done[i]?'secondary':'primary'}" data-action="mission" data-i="${i}" ${locked?'disabled':''}>${current.done[i]?'REVIEW MISSION ✓':locked?'🔒 LOCKED':'PLAY MISSION →'}</button></article>`}).join('')}</div>${completed()===4?`<div class="resultBanner"><div class="eyebrow">CREW CERTIFIED</div><h2>You made the final cut!</h2><p>All four activities are complete. Review your team's performance, compare scores with the other IWB, and debrief your decisions.</p><div style="margin-top:17px"><button class="btn primary" data-action="results">VIEW TEAM RESULTS →</button></div></div>`:`<div class="lesson"><h4>AFTER THE CHALLENGES</h4><p>Use Watch & Coach to evaluate classmates' Bodyswaps conflict-resolution conversations. This IWB game is rule-based; live AI interaction happens in Bodyswaps, not in this downloadable file.</p><button class="btn secondary small topToggle" data-action="observer">OPEN OBSERVER SCORECARD →</button></div>`}`}
+function missionHeader(i,sub,objective){return `<div class="eyebrow">MISSION ${MISSIONS[i].tag} / 04 · ${MISSIONS[i].slug.toUpperCase()}</div><h1 class="title">${MISSIONS[i].name}</h1><p class="subtitle">${sub}</p><div class="miniPills"><span class="miniPill">${objective}</span><span class="miniPill">${pts(i)} / 150 points</span><span class="miniPill">${current.done[i]?'COMPLETED ✓':'IN PROGRESS'}</span></div>`}
+function learn(arr){return `<div class="learnCards">${arr.map(x=>`<div class="learnCard"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}</div>`}
+function panel(kicker,counter,body){return `<section class="panel"><div class="panelTop"><b>${kicker}</b><span>${counter}</span></div><div class="panelBody">${body}</div></section>`}
+function note(msg,good=true){if(!msg)return '';return `<div class="feedback ${good?'':'bad'}" role="status"><span class="emoji">${good?'✦':'↻'}</span><div><strong>${good?'Good decision':'Keep thinking'}</strong><p>${ESC(msg)}</p></div></div>`}
+function finishUI(i,more){return `<div class="missionFooter"><span class="note">${more}</span>${current.done[i]?`<button class="btn secondary" data-action="hub">BACK TO MISSION CONTROL</button>`:`<button class="btn primary" data-action="finish" data-i="${i}">COMPLETE MISSION ${i+1} →</button>`}</div>`}
+function missionSkills(){let p=current.progress[0],unplaced=SKILLS.filter(s=>!p.placed.includes(s.id));let content=`<h3>Sort the skills into the right production departments</h3><p class="hint">Tap a skill, then tap its department below. You can also drag the cards. Talk as a team before dropping!</p><div class="challengeLabel">UNCATEGORISED CARDS · ${unplaced.length} REMAINING</div><div class="skillPool">${unplaced.map(s=>`<button class="skillcard ${p.selected===s.id?'selected':''}" draggable="true" aria-pressed="${p.selected===s.id}" data-skill="${s.id}">${ESC(s.label)}</button>`).join('')||'<div class="miniPill">✓ All 12 skills placed. Nice teamwork.</div>'}</div><div class="dropgrid">${CATEGORIES.map(c=>{let items=SKILLS.filter(s=>p.placed.includes(s.id)&&s.cat===c.id);return `<button class="drop" data-drop="${c.id}"><strong>${c.title} <small style="display:inline;color:var(--aqua)">${items.length}/3</small></strong><small>${c.desc}</small><div class="settled">${items.map(s=>`<span>${ESC(s.label)}</span>`).join('')||'<i class="emptySlot">Tap to place a skill here</i>'}</div></button>`}).join('')}</div>${note(p.notice,p.good!==false)}${unplaced.length===0?finishUI(0,'All skills assigned. You can revisit this challenge later.'):'<div class="missionFooter"><span class="note">Tip: tap-to-place is usually easiest on an IWB.</span><span class="miniPill">+12.5 points per correct first try</span></div>'}`;return missionHeader(0,'What makes a group production actually work? Sort real-world teamwork skills into the four correct categories.','12 SORTING CARDS · 4 GROUPS')+learn([['COMMUNICATION','Good teams share information and ask questions.'],['RELIABILITY & RESPECT','People keep commitments and treat each other fairly.'],['CONFLICT RESOLUTION','Teams solve disagreements without personal attacks.']])+panel('THE CASTING BOARD',`${p.placed.length} / 12 correct placements`,content)}
+function questionOpts(q,p,missionNum){return `<div class="options">${q.opts.map((op,i)=>`<button class="option ${p.locked&&i===q.a?'correct':''} ${p.locked&&i===p.answer&&i!==q.a?'wrong':''}" data-choice="${i}" data-mission-choice="${missionNum}" ${p.locked?'disabled':''}><span class="letter" aria-hidden="true">${'ABCD'[i]}</span><span>${ESC(op)}${p.locked && i === q.a ? '<small class="answerState">Correct answer</small>' : p.locked && i === p.answer ? '<small class="answerState">Your choice</small>' : ''}</span></button>`).join('')}</div>`}
+function missionLeadership(){let p=current.progress[1],q=QUESTIONS[p.idx];return missionHeader(1,'Different productions call for different leadership decisions. Learn the three styles and test your knowledge.','6 MULTIPLE CHOICE · 3 STYLES')+learn(STYLES.map(s=>[s.name,s.desc]))+panel('LEADERSHIP CONTROL ROOM',`Question ${p.idx+1} / ${QUESTIONS.length}`,`<div class="question"><small>CHOOSE ONE ANSWER</small><h3>${ESC(q.q)}</h3></div>${questionOpts(q,p,1)}${p.locked?note((p.answer===q.a?'Correct. ':'Not quite. ')+q.why,p.answer===q.a):''}<div class="missionFooter"><span class="note">One vote per question. Discuss as a group.</span>${p.locked?`<button class="btn primary" data-action="next-question" data-mission="1">${p.idx===QUESTIONS.length-1?'FINISH QUIZ →':'NEXT QUESTION →'}</button>`:`<span class="miniPill">25 points per correct answer</span>`}</div>`)}
+function missionMatching(){let p=current.progress[2],remain=SCENARIOS.filter(s=>!p.placed.includes(s.id));return missionHeader(2,'Nine on-set scenarios. Three different leadership styles. Can you identify who is making the decisions?','9 SCENARIO MATCHES · 3 LEADERSHIP STYLES')+learn([['AUTHORITARIAN','One leader directs decisions and tasks.'],['DEMOCRATIC','People share input and shape decisions together.'],['DELEGATIVE / LAISSEZ-FAIRE','Skilled individuals have autonomy within a shared brief.']])+panel('THE DIRECTOR DETECTIVE BOARD',`${p.placed.length} / 9 correct matches`,`<h3>Match each production moment to the leadership style</h3><p class="hint">Tap a scene, then tap the correct style. Or drag the scene into the box.</p><div class="challengeLabel">UNMATCHED SCENES · ${remain.length} LEFT</div><div class="matchBoard"><div class="scenarioPool">${remain.map(s=>`<button class="scenario ${p.selected===s.id?'selected':''}" draggable="true" aria-pressed="${p.selected===s.id}" data-scene="${s.id}">${ESC(s.text)}</button>`).join('')||'<div class="miniPill">All nine styles identified.</div>'}</div><div class="stylegrid">${STYLES.map(st=>{let arr=SCENARIOS.filter(s=>p.placed.includes(s.id)&&s.cat===st.id);return `<button class="stylebox" data-style="${st.id}"><h3>${st.name} <small style="display:inline;color:var(--aqua)">${arr.length}/3</small></h3><small>${st.desc}</small><div class="settled">${arr.map(s=>`<span>${ESC(s.text)}</span>`).join('')||'<i class="emptySlot">Drop scene here</i>'}</div></button>`}).join('')}</div></div>${note(p.notice,p.good!==false)}${remain.length===0?finishUI(2,'All scenarios identified. Remember: leadership style never excuses humiliation.'):'<div class="missionFooter"><span class="note">Leadership is about decision-making, not whether someone is kind or unkind.</span><span class="miniPill">150 points available</span></div>'}`)}
+function conflictAt(i){return {scene:CONFLICTS[Math.floor(i/2)],round:i%2}}
+function missionConflict(){let p=current.progress[3],idx=p.idx,{scene,round}=conflictAt(idx),q=scene.qs[round];return missionHeader(3,'Three film-team tensions. Six decisions. Practise being the teammate who moves the group forward.','3 REALISTIC CONFLICTS · 6 CHOICES')+learn([['01 · MISSING WORK','A student does not pull their weight on the script.'],['02 · HUMILIATION','A bossy director puts a teammate down in front of the crew.'],['03 · OVERLOAD','A frustrated student feels they are doing everything.']])+panel('ON-SET CONFLICT SIMULATOR',`Scene ${Math.floor(idx/2)+1} / 3 · Decision ${round+1} / 2`,`<div class="challengeLabel">${scene.tag}</div><h3 style="margin-top:9px">${scene.name}</h3><div class="dialogue"><b>${scene.who}</b><p>${ESC(scene.quote)}</p></div><div class="question"><small>YOUR MOVE · ${round===0?'FIRST RESPONSE':'NEXT STEP'}</small><h3>${ESC(q.prompt)}</h3></div>${questionOpts(q,p,3)}${p.locked?note((p.answer===q.a?'Strong response. ':'Consider a better approach. ')+q.why,p.answer===q.a):''}<div class="missionFooter"><span class="note">Pause, discuss and agree before selecting. First answer counts.</span>${p.locked?`<button class="btn primary" data-action="next-question" data-mission="3">${idx===5?'FINISH CONFLICT CLINIC →':'NEXT DECISION →'}</button>`:'<span class="miniPill">+25 points for a constructive response</span>'}</div>`)}
+function missionDone(i){return missionHeader(i,'Challenge complete. Your team can now unlock the next activity.','MISSION COMPLETE')+`<div class="resultBanner"><div class="eyebrow">SCENE COMPLETE · MISSION ${MISSIONS[i].tag}</div><div class="resultBig">${pts(i)}<span style="font-size:.26em;color:var(--soft)"> / 150</span></div><h2>${MISSIONS[i].name} ✓</h2><p>${i===0?'You have identified twelve skills that strengthen a production team.':i===1?'You can now distinguish different ways groups make decisions.':i===2?'You recognised leadership styles in real production scenarios.':'You practised calm responses, inclusion and practical solutions in three conflicts.'}</p><div class="missionFooter"><button class="btn primary" data-action="hub">MISSION CONTROL →</button><button class="btn secondary" data-action="review" data-i="${i}">REVIEW ANSWERS</button></div></div>`}
+function results(){const rank=total()>=515?'Gold Crew':total()>=390?'Silver Crew':'Bronze Crew';return `<div class="eyebrow">FINAL CUT / TEAM RESULTS</div><h1 class="title">That's a wrap, ${ESC(current.name)}!</h1><p class="subtitle">Four activities complete. Compare this team's score with the other interactive whiteboard and discuss what you would do differently in a real production group.</p><div class="resultBanner"><div class="eyebrow">DONALD POLSON · CREATIVE MEDIA</div><h2>${rank.toUpperCase()}</h2><div class="resultBig">${total()}<span style="font-size:.26em;color:var(--soft)"> / 600</span></div><p>Completed ${completed()} of 4 missions · ${Math.round(total()/6)}% of available points · Time: ${clockText(timeSpent())}</p></div><div class="resultSplit">${MISSIONS.map((m,i)=>`<div class="resultItem"><strong>${pts(i)} / 150</strong><small>${m.name}</small></div>`).join('')}</div><div class="guideGrid"><div class="guideCard"><h3>3 things we learned</h3><ul><li>Good teamwork needs communication, reliability, respect and conflict resolution.</li><li>Authoritarian, democratic and delegative leadership differ in how decisions are made.</li><li>Conflict should be handled with calm language and clear next steps, not humiliation.</li></ul></div><div class="guideCard"><h3>Make it a discussion</h3><ul><li>Which leadership style was hardest to identify?</li><li>What would you say to Margo when she is overwhelmed?</li><li>How would you handle the team member who failed to write the script?</li></ul></div></div><div class="missionFooter"><div class="miniPill">${linkedTeam ? 'Scores and progress are shared with your teacher.' : 'This board’s score is saved here.'}</div><div><button class="btn secondary" data-action="print-results">PRINT RESULT</button> <button class="btn primary" data-action="observer">WATCH & COACH →</button></div></div>`}
+function observer(){let o=current.observer;return `<div class="eyebrow">PEER OBSERVATION / OPTIONAL</div><h1 class="title">Watch & Coach.</h1><p class="subtitle">Use this while watching a classmate's Bodyswaps scenario or during a group roleplay. Observe how they handle the conflict, then give supportive, specific feedback.</p><div class="lesson"><h4>OBSERVATION IS NOT LIVE AI</h4><p>The IWB website cannot access a Bodyswaps conversation. Students can watch the headset user's displayed session when the teacher has enabled screen casting, then enter their own ratings here. The rubric is saved on this IWB only.</p></div><section class="panel"><div class="panelTop"><b>YOUR OBSERVATION CARD</b><span>6 indicators / 12 possible peer points</span></div><div class="panelBody"><div class="fieldgroup"><label><span class="fieldlabel">Who are you observing?</span><input class="field" id="obsName" maxlength="90" placeholder="Student / roleplay participant" value="${ESC(o.student)}"></label><label><span class="fieldlabel">Which scenario?</span><select class="field" id="obsScenario">${CONFLICTS.map(s=>`<option ${o.scenario===s.name?'selected':''}>${ESC(s.name)}</option>`).join('')}</select></label></div><div class="ratingRows">${RUBRIC.map((r,i)=>`<div class="ratingRow"><div><b>${i+1}. ${r[0]}</b><small>${r[1]}</small></div><div class="ratingChoices" role="group" aria-label="${ESC(r[0])} rating">${[0,1,2].map(v=>`<button class="rate ${o.ratings[i]===v?'active':''}" data-rate="${i}" data-value="${v}" aria-pressed="${o.ratings[i]===v}">${v===0?'0 · Not yet':v===1?'1 · Developing':'2 · Effective'}</button>`).join('')}</div></div>`).join('')}</div><div class="summary"><div class="sumBox"><b>${Object.values(o.ratings).filter(v=>v!==undefined).length}/6</b><small>Indicators rated</small></div><div class="sumBox"><b>${Object.values(o.ratings).reduce((sum,v)=>sum+Number(v||0),0)}/12</b><small>Peer points</small></div></div><div class="observerReflection"><label class="fieldlabel" for="obsGood">What went well? Give one specific example.</label><textarea class="textArea" id="obsGood" placeholder="They showed active listening when…">${ESC(o.good)}</textarea><label class="fieldlabel" for="obsImprove">What could be improved?</label><textarea class="textArea" id="obsImprove" placeholder="Next time they could…">${ESC(o.improve)}</textarea><label class="fieldlabel" for="obsWould">What would YOU say in the same situation?</label><textarea class="textArea" id="obsWould" placeholder="I would respond by saying…">${ESC(o.would)}</textarea><div class="printNotes" id="print-notes"></div></div><div class="missionFooter"><span class="note">Use constructive feedback. The peer rating does not affect game points.</span><div><button class="btn secondary" data-action="observer-clear">CLEAR CARD</button> <button class="btn secondary" data-action="observer-print">PRINT</button> <button class="btn primary" data-action="observer-download">SAVE .TXT →</button></div></div></div></section>`}
+function teacher(){return `<div class="eyebrow">FACILITATOR PANEL / DONALD POLSON</div><h1 class="title">Run of show.</h1><p class="subtitle">2 December 2026 · 13:15–14:45 · Ealing Immersive Room · 16 learners · 8 headsets and two interactive whiteboards.</p><div class="guideGrid"><div class="guideCard"><h3>Set up the room</h3><ul><li>IWB 1: select Team A, four learners.</li><li>IWB 2: select Team B, four learners.</li><li>Remaining eight learners start VR induction / Bodyswaps.</li><li>Use the Team A and Team B links from Teacher scores if you want to review scores together. Open the main page on each board for local play.</li><li>After approximately 25–30 minutes, rotate the groups. Teams on separate devices have independent scores.</li></ul></div><div class="guideCard"><h3>Suggested 30-minute block</h3><ul><li>0–3 min: Teams form, discuss roles and pick names.</li><li>3–10 min: Sort the teamwork skills.</li><li>10–16 min: Leadership styles quiz.</li><li>16–22 min: Match the leadership scenarios.</li><li>22–28 min: Solve three conflict situations.</li><li>28–30 min: Compare scores, debrief, rotate.</li></ul></div><div class="guideCard"><h3>Lesson objectives</h3><ul><li>Identify and classify teamwork skills.</li><li>Differentiate authoritarian, democratic and delegative (laissez-faire) leadership.</li><li>Recognise leadership styles in Creative Media group scenarios.</li><li>Practise de-escalating missing work, humiliation and frustration.</li><li>Observe and evaluate peer conflict-resolution conversations.</li></ul></div><div class="guideCard"><h3>Facilitation guidance</h3><ul><li>Encourage all four learners to contribute, not only the person nearest the screen.</li><li>Rotate who touches the IWB after every mission.</li><li>Do not equate authoritarian leadership with bullying. Humiliation is unacceptable under any style.</li><li>Discuss leadership styles as descriptive approaches. Suitability depends on context.</li><li>The VR AI roleplays are separate from this offline rule-based activity.</li></ul></div></div><section class="panel"><div class="panelTop"><b>ANSWER KEY / LEARNING NOTES</b><span>Available to teachers and learners</span></div><div class="panelBody"><h3>Mission 1: Teamwork skills</h3><table class="teacherTable"><thead><tr><th>Category</th><th>Correct cards</th></tr></thead><tbody>${CATEGORIES.map(c=>`<tr><td>${c.title}</td><td>${SKILLS.filter(s=>s.cat===c.id).map(s=>ESC(s.label)).join(' · ')}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 2: Leadership quiz</h3><table class="teacherTable"><thead><tr><th>#</th><th>Correct answer</th></tr></thead><tbody>${QUESTIONS.map((q,i)=>`<tr><td>${i+1}</td><td>${ESC(q.opts[q.a])}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 3: Leadership scenario matching</h3><table class="teacherTable"><thead><tr><th>Style</th><th>Scenarios</th></tr></thead><tbody>${STYLES.map(st=>`<tr><td>${st.name}</td><td>${SCENARIOS.filter(s=>s.cat===st.id).map(s=>ESC(s.text)).join(' · ')}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:23px">Mission 4: Conflict clinic</h3><table class="teacherTable"><thead><tr><th>Scenario</th><th>Q1</th><th>Q2</th></tr></thead><tbody>${CONFLICTS.map(c=>`<tr><td>${c.name}</td><td>${ESC(c.qs[0].opts[c.qs[0].a])}</td><td>${ESC(c.qs[1].opts[c.qs[1].a])}</td></tr>`).join('')}</tbody></table></div></section><div class="missionFooter"><span class="note">Teacher scores shares points and mission progress. Observation cards stay on their own board.</span><button class="btn secondary" data-action="teacher-print">PRINT FACILITATOR GUIDE</button></div>`}
+function resumeShow(){if(current.screen==='intro')return intro();if(current.screen==='hub')return wrap(hub());if(current.screen==='mission'){let i=current.focus;if(current.done[i])return wrap(missionDone(i));return wrap([missionSkills,missionLeadership,missionMatching,missionConflict][i]())}if(current.screen==='observer')return wrap(observer());if(current.screen==='results')return wrap(results());if(current.screen==='teacher')return wrap(teacher());return wrap(hub())}
+function render() {
+  const active = document.activeElement;
+  const controls = ['skill','drop','scene','style','rate','value','team','action','i'];
+  const keys = controls.filter((key) => active?.dataset?.[key] !== undefined);
+  document.body.classList.toggle('team-b', (current?.team || screenIntroTeam) === 'b');
+  $('#app').innerHTML = current ? resumeShow() : header() + intro();
+  if (current && completed() < 4) clockStart();
+  if (keys.length) {
+    const selector = keys.map((key) => '[data-' + key + '="' + CSS.escape(active.dataset[key]) + '"]').join('');
+    $(selector, $('#app'))?.focus({ preventScroll: true });
+  }
+}
+function focusTitle() {
+  const heading = $('#app main h1');
+  heading?.setAttribute('tabindex', '-1');
+  heading?.focus({ preventScroll: true });
+}
+function storeForm(){if(!current)return;let o=current.observer;for(let [k,id] of [['student','obsName'],['scenario','obsScenario'],['good','obsGood'],['improve','obsImprove'],['would','obsWould']]){const el=$('#'+id);if(el)o[k]=el.value}keep()}
+function view(name, i) {
+  if (!current) return;
+  if (current.screen === 'observer') storeForm();
+  current.screen = name;
+  if (i !== undefined) current.focus = i;
+  mobileOpen = false;
+  keep();
+  render();
+  focusTitle();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function cardSkill(id){const p=current.progress[0];if(p.placed.includes(id))return;p.selected=p.selected===id?null:id;keep();render()}
+function skillDrop(cat,id){const p=current.progress[0];id=id||p.selected;if(!id){toast('Tap a skill card first, then tap a department.');return}const s=SKILLS.find(x=>x.id===id);if(!s||p.placed.includes(s.id))return;p.selected=null;if(s.cat===cat){p.placed.push(id);p.points+=p.wrong[id]?6.25:12.5;p.good=true;p.notice=s.why;playTone(true)}else{p.wrong[id]=(p.wrong[id]||0)+1;p.good=false;p.notice='That skill belongs with a different department. Discuss its main purpose and try again.';playTone(false)}keep();render()}
+function cardScene(id){const p=current.progress[2];if(p.placed.includes(id))return;p.selected=p.selected===id?null:id;keep();render()}
+function sceneDrop(cat,id){const p=current.progress[2];id=id||p.selected;if(!id){toast('Tap a scenario card first, then tap a leadership style.');return}const s=SCENARIOS.find(x=>x.id===id);if(!s||p.placed.includes(s.id))return;p.selected=null;if(s.cat===cat){p.placed.push(id);p.points+=p.wrong[id]?150/18:150/9;p.good=true;p.notice=s.why;playTone(true)}else{p.wrong[id]=(p.wrong[id]||0)+1;p.good=false;p.notice='Not quite. Ask who makes the decisions and how much autonomy the group has.';playTone(false)}keep();render()}
+function answer(m, num) {
+  const p = current.progress[m];
+  if (p.locked) return;
+  const q = m === 1 ? QUESTIONS[p.idx] : conflictAt(p.idx).scene.qs[conflictAt(p.idx).round];
+  p.answer = num;
+  p.locked = true;
+  if (q.a === num) p.points += 25;
+  playTone(q.a === num);
+  keep();
+  render();
+  const next = $('[data-action="next-question"]');
+  next?.focus({ preventScroll: true });
+  next?.scrollIntoView({ block: 'nearest' });
+}
+function nextQ(m) {
+  const p = current.progress[m];
+  const length = m === 1 ? QUESTIONS.length : 6;
+  if (!p.locked) return;
+  if (p.idx === length - 1) { finish(m); return; }
+  p.idx++;
+  p.locked = false;
+  p.answer = null;
+  keep();
+  render();
+  const question = $('.question');
+  question.setAttribute('tabindex', '-1');
+  question.focus({ preventScroll: true });
+  question.scrollIntoView({ block: 'nearest' });
+}
+function finish(i){let p=current.progress[i];if(i===0&&p.placed.length!==SKILLS.length)return;if(i===2&&p.placed.length!==SCENARIOS.length)return;if(i===1&&!(p.locked&&p.idx===QUESTIONS.length-1))return;if(i===3&&!(p.locked&&p.idx===5))return;current.done[i]=true;current.focus=i;keep();playTone(true);if(completed()===4){clockPause();confetti();view('results')}else view('hub')}
+function resetEverything(){modal(`<h2>Restart this team's game?</h2><p>All four mission scores and the peer observation card for ${ESC(current.name)} will be cleared on this browser. The other team's progress on another IWB will not be affected.</p><button class="btn ghost" data-modal="cancel">CANCEL</button> <button class="btn primary" data-modal="confirm-reset">YES, RESTART</button>`)}
+function modal(html) {
+  if (!modalOpen) modalTrigger = document.activeElement;
+  const panel = $('#modal');
+  panel.innerHTML = html;
+  panel.querySelector('h2').id = 'modal-title';
+  $('#overlay').hidden = false;
+  $('#app').inert = true;
+  modalOpen = true;
+  panel.querySelector('button')?.focus();
+}
+function closeModal() {
+  $('#overlay').hidden = true;
+  $('#app').inert = false;
+  modalOpen = false;
+  scorePanelOpen = false;
+  clearInterval(scorePoll);
+  $('#modal').classList.remove('scorePanel');
+  modalTrigger?.focus({ preventScroll: true });
+}
+function help(){modal(`<div class="eyebrow">QUICK START / DONALD POLSON</div><h2>How to run The Teamwork Studio</h2><p>Open the activity in Chrome or Edge on each interactive whiteboard. If the teacher gives you a team link, it selects your team automatically. Give each team four learners. Tap cards then tap target boxes, or drag and drop. Rotate which teammate controls the screen after each mission.</p><div class="guideGrid" style="margin:15px 0"><div class="guideCard"><h3>Play time</h3><p>Approximately 20–25 minutes for four missions, plus peer observation and debrief.</p></div><div class="guideCard"><h3>Offline mode</h3><p>Once the page loads, all four activities work without a connection. Shared scores update when the board reconnects.</p></div><div class="guideCard"><h3>Two-team scores</h3><p>Each board saves its own game. Create a session under Teacher scores and use its team links to share scores and mission progress.</p></div><div class="guideCard"><h3>Teacher notes</h3><p>Open the Facilitator Notes panel from the sidebar to view the answer key and suggested room rotation.</p></div></div><button class="btn primary" data-modal="cancel">LET'S PLAY</button>${current?` <button class="btn ghost" data-modal="reset">RESTART TEAM'S GAME</button>`:''}`)}
+function observerSummary(){const o=current.observer;return `THE TEAMWORK STUDIO — PEER OBSERVATION\nTeacher: Donald Polson | West London College\nTeam: ${current.name} | IWB ${current.team==='a'?'1':'2'}\nObserved participant: ${o.student||'(not entered)'}\nScenario: ${o.scenario}\n\n${RUBRIC.map((r,i)=>r[0]+': '+(o.ratings[i]===undefined?'Not rated':o.ratings[i]+'/2')).join('\n')}\n\nTotal: ${Object.values(o.ratings).reduce((s,v)=>s+Number(v||0),0)}/12\n\nWhat went well:\n${o.good||'-'}\n\nWhat could improve:\n${o.improve||'-'}\n\nWhat I would say:\n${o.would||'-'}\n\nNote: Peer reflection, not an official Bodyswaps AI assessment.\n`}
+function download(content,name,type='text/plain'){const blob=new Blob([content],{type:type+';charset=utf-8'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function fillPrintNotes() {
+  const notes = $('#print-notes');
+  if (notes) {
+    const reflection = current.observer;
+    notes.innerHTML = [
+      ['What went well?', reflection.good],
+      ['What could improve?', reflection.improve],
+      ['What would you say?', reflection.would],
+    ].map(([title, text]) => '<strong>' + title + '</strong><p>' + ESC(text || '—') + '</p>').join('');
+  }
+}
+function printPage() {
+  fillPrintNotes();
+  window.print();
+}
+window.addEventListener('beforeprint', fillPrintNotes);
+function start() {
+  const team = screenIntroTeam;
+  const name = ($('#teamName')?.value || '').trim() || ('Studio ' + team.toUpperCase());
+  introName = name;
+  restore(team, name);
+  render();
+  focusTitle();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function switchTeam() {
+  if (current.screen === 'observer') storeForm();
+  clockPause();
+  screenIntroTeam = current.team;
+  introName = current.name;
+  mobileOpen = false;
+  current = null;
+  render();
+  $('#team' + screenIntroTeam.toUpperCase()).focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function toggleMenu(button) {
+  mobileOpen = !mobileOpen;
+  $('.side').dataset.expanded = String(mobileOpen);
+  button.setAttribute('aria-expanded', String(mobileOpen));
+}
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    toast('Use your browser’s fullscreen control.');
+  }
+}
+document.addEventListener('fullscreenchange', () => {
+  const control = $('[data-action="fullscreen"]');
+  if (control) control.textContent = document.fullscreenElement ? 'EXIT FULLSCREEN' : '⛶ FULLSCREEN';
+});
+function selectTeam(team){screenIntroTeam=team;introName=states[team]?.name||('Studio '+team.toUpperCase());render()}
+function action(act,btn){if(act==='start')return start();if(act==='switch-team')return switchTeam();if(act==='mobile-menu')return toggleMenu(btn);if(act==='hub')return view('hub');if(act==='mission'){let i=Number(btn.dataset.i);if(i>completed()&&!current.done[i])return toast('Complete earlier challenges first.');return view('mission',i)}if(act==='finish')return finish(Number(btn.dataset.i));if(act==='next-question')return nextQ(Number(btn.dataset.mission));if(act==='observer')return view('observer');if(act==='teacher')return view('teacher');if(act==='results')return view('results');if(act==='help')return help();if(act==='teacher-scores')return openTeacherScores();if(act==='fullscreen')return toggleFullscreen();if(act==='sound'){current.muted=!current.muted;keep();render();return}if(act==='review'){const i=Number(btn.dataset.i);return modal(`<h2>${MISSIONS[i].name} · answer review</h2><p>${i===0?CATEGORIES.map(c=>c.title+': '+SKILLS.filter(s=>s.cat===c.id).map(s=>s.label).join(', ')).join('<p>'):i===1?QUESTIONS.map((q,j)=>`<b>${j+1}.</b> ${ESC(q.opts[q.a])}<p>${ESC(q.why)}</p>`).join(''):i===2?STYLES.map(s=>`<b>${s.name}:</b> ${SCENARIOS.filter(x=>x.cat===s.id).map(x=>x.text).join('; ')}`).join('<p>'):CONFLICTS.map(c=>c.name+': '+c.qs.map(q=>q.opts[q.a]).join(' / ')).join('<p>')}</p><button class="btn primary" data-modal="cancel">CLOSE</button>`)}if(act==='observer-clear')return modal(`<h2>Clear the observation card?</h2><p>This deletes the observation fields saved on this whiteboard.</p><button class="btn ghost" data-modal="cancel">CANCEL</button> <button class="btn primary" data-modal="clear-observer">CLEAR CARD</button>`);if(act==='observer-download'){storeForm();download(observerSummary(),`Teamwork_Observation_${current.team.toUpperCase()}.txt`);toast('Observation text file saved.');return}if(act==='observer-print'||act==='teacher-print'||act==='print-results'){storeForm();printPage();return}}
+document.addEventListener('click',e=>{if(draggedClick(e))return;let team=e.target.closest('[data-team]');if(team&&!current)return selectTeam(team.dataset.team);let s=e.target.closest('[data-skill]');if(s&&current)return cardSkill(s.dataset.skill);let dr=e.target.closest('[data-drop]');if(dr&&current)return skillDrop(dr.dataset.drop);let sc=e.target.closest('[data-scene]');if(sc&&current)return cardScene(sc.dataset.scene);let st=e.target.closest('[data-style]');if(st&&current)return sceneDrop(st.dataset.style);let choice=e.target.closest('[data-mission-choice]');if(choice&&current)return answer(Number(choice.dataset.missionChoice),Number(choice.dataset.choice));let rate=e.target.closest('[data-rate]');if(rate&&current){storeForm();current.observer.ratings[rate.dataset.rate]=Number(rate.dataset.value);keep();render();return}let a=e.target.closest('[data-action]');if(a)return action(a.dataset.action,a);let b=e.target.closest('[data-modal]');if(b){let which=b.dataset.modal;closeModal();if(which==='reset')return resetEverything();if(which==='confirm-reset'){let team=current.team,n=current.name;states[team]=blank();current=states[team];current.started=true;current.team=team;current.name=n;current.screen='hub';keep();render();toast('This team has been restarted.')}if(which==='clear-observer'){current.observer=blank().observer;keep();render();$('#obsName').focus()}return}});
+document.addEventListener('change',e=>{if(e.target.matches('#obsScenario'))storeForm()});document.addEventListener('input',e=>{if(e.target.matches('#teamName'))introName=e.target.value;if(e.target.matches('#obsName,#obsGood,#obsImprove,#obsWould'))storeForm()});
+const dragType = 'application/x-teamwork-card';
+let touchDrag;
+let consumedPointerClick;
+let highlightedTarget;
+
+function moveTarget(target) {
+  if (highlightedTarget === target) return;
+  highlightedTarget?.classList.remove('over');
+  highlightedTarget = target;
+  target?.classList.add('over');
+}
+function dropCard(type, id, target) {
+  if (!current || !target) return;
+  if (type === 'skill' && target.dataset.drop) skillDrop(target.dataset.drop, id);
+  if (type === 'scene' && target.dataset.style) sceneDrop(target.dataset.style, id);
+}
+const validTarget = (element, type) => element?.closest(type === 'skill' ? '[data-drop]' : '[data-style]');
+function draggedClick(event) {
+  return event.detail !== 0 && consumedPointerClick &&
+    performance.now() - consumedPointerClick.time < 400 &&
+    consumedPointerClick.item.contains(event.target);
+}
+
+document.addEventListener('dragstart', (event) => {
+  const item = event.target.closest('[data-skill],[data-scene]');
+  if (!item || !event.dataTransfer) return;
+  const type = item.dataset.skill ? 'skill' : 'scene';
+  event.dataTransfer.setData(dragType, type + ':' + (item.dataset.skill || item.dataset.scene));
+  event.dataTransfer.effectAllowed = 'move';
+});
+document.addEventListener('dragover', (event) => {
+  if (!event.dataTransfer?.types.includes(dragType)) return;
+  const target = event.target.closest('[data-drop],[data-style]');
+  moveTarget(target);
+  if (target) {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+  }
+});
+document.addEventListener('dragleave', (event) => {
+  if (highlightedTarget && !highlightedTarget.contains(event.relatedTarget)) moveTarget(null);
+});
+document.addEventListener('dragend', () => moveTarget(null));
+document.addEventListener('drop', (event) => {
+  const payload = event.dataTransfer?.getData(dragType);
+  if (!payload) return;
+  event.preventDefault();
+  moveTarget(null);
+  const [type, id] = payload.split(':');
+  dropCard(type, id, validTarget(event.target, type));
+});
+
+document.addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'mouse' || !event.isPrimary || touchDrag) return;
+  const item = event.target.closest('[data-skill],[data-scene]');
+  if (!item) return;
+  touchDrag = {
+    item, pointer: event.pointerId,
+    type: item.dataset.skill ? 'skill' : 'scene',
+    id: item.dataset.skill || item.dataset.scene,
+    startX: event.clientX, startY: event.clientY,
+    x: event.clientX, y: event.clientY,
+  };
+  item.setPointerCapture(event.pointerId);
+});
+function trackDrag() {
+  const drag = touchDrag;
+  if (!drag?.preview) return;
+  const edge = 55;
+  if (drag.y < edge) window.scrollBy({ top: -13, behavior: 'instant' });
+  else if (drag.y > window.innerHeight - edge) window.scrollBy({ top: 13, behavior: 'instant' });
+  drag.preview.style.transform = 'translate(' + (drag.x + 12) + 'px,' + Math.max(0, drag.y - 64) + 'px)';
+  moveTarget(validTarget(document.elementFromPoint(drag.x, drag.y), drag.type));
+  drag.frame = requestAnimationFrame(trackDrag);
+}
+document.addEventListener('pointermove', (event) => {
+  const drag = touchDrag;
+  if (!drag || drag.pointer !== event.pointerId) return;
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+  if (!drag.preview && Math.hypot(drag.x - drag.startX, drag.y - drag.startY) > 9) {
+    drag.preview = document.createElement('div');
+    drag.preview.className = 'dragPreview';
+    drag.preview.textContent = drag.item.textContent;
+    drag.preview.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(drag.preview);
+    trackDrag();
+  }
+});
+function endPointerDrag(event) {
+  const drag = touchDrag;
+  if (!drag || drag.pointer !== event.pointerId) return;
+  touchDrag = null;
+  if (!drag.preview) return;
+  cancelAnimationFrame(drag.frame);
+  drag.preview.remove();
+  moveTarget(null);
+  consumedPointerClick = { item: drag.item, time: performance.now() };
+  if (event.type === 'pointerup') {
+    const target = validTarget(document.elementFromPoint(event.clientX, event.clientY), drag.type);
+    dropCard(drag.type, drag.id, target);
+  }
+}
+for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+  document.addEventListener(event, endPointerDrag);
+}
+
+$('#overlay').addEventListener('click', (event) => {
+  if (event.target === $('#overlay')) closeModal();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && event.target.id === 'teamName') start();
+  if (!modalOpen) return;
+  if (event.key === 'Escape') closeModal();
+  if (event.key !== 'Tab') return;
+  const buttons = $$('#modal button:not([disabled]), #modal input');
+  const first = buttons[0], last = buttons.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+setInterval(() => {
+  if (!current) return;
+  if (current.runSince) keep();
+  const time = clockText(timeSpent());
+  for (const element of $$('#liveClock, #hubTime')) element.textContent = time;
+}, 1000);
+window.addEventListener('pagehide', keep);
+const scoreEndpoint = 'https://zarqzuhorssdzuahzxhc.supabase.co/rest/v1/rpc/';
+const scoreKey = 'sb_publishable_3lapJHOFyXivD8tziFap8A_qrqi2O0C';
+const scoreStorageKey = 'wlc_teamwork_teacher_scores_v1';
+const questionCounts = [12, 6, 9, 6];
+
+let scorePanelOpen = false;
+let scorePoll;
+let scoreReadId;
+let scoreRequest;
+let scoreTimer;
+let scoreStatus = 'Scores share after you start.';
+let pendingScore;
+let submittedScore;
+let scoreSending = false;
+
+async function scoreApi(method, body = {}, keepalive = false) {
+  const response = await fetch(scoreEndpoint + method, {
+    method: 'POST',
+    headers: { apikey: scoreKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    keepalive,
+    signal: AbortSignal.timeout(7000),
+  });
+  if (!response.ok) throw new Error('Score service returned ' + response.status);
+  return response.json();
+}
+
+function showScoreStatus(message) {
+  scoreStatus = message;
+  for (const element of $$('[data-score-status]')) element.textContent = message;
+}
+
+function queueScore() {
+  if (!linkedTeam || current?.team !== linkedTeam.id) return;
+  const progress = current.progress;
+  const payload = {
+    p_team: linkedTeam.token,
+    p_points: progress.map((_, i) => pts(i)),
+    p_progress: [progress[0].placed.length, progress[1].idx + Number(progress[1].locked),
+      progress[2].placed.length, progress[3].idx + Number(progress[3].locked)],
+    p_completed: completed(),
+  };
+  const signature = JSON.stringify(payload);
+  if (signature === (pendingScore?.signature || submittedScore)) return;
+  pendingScore = { payload, signature };
+  scheduleScore(160);
+}
+
+function scheduleScore(delay) {
+  clearTimeout(scoreTimer);
+  scoreTimer = setTimeout(() => void flushScore(), delay);
+}
+
+async function flushScore() {
+  if (!pendingScore || scoreSending) return;
+  const next = pendingScore;
+  scoreSending = true;
+  let retry = false;
+  try {
+    const saved = await scoreApi('iwb_save_score', next.payload, true);
+    if (!saved) {
+      if (pendingScore === next) pendingScore = null;
+      showScoreStatus('Score link unavailable · game saved here');
+      return;
+    }
+    submittedScore = next.signature;
+    if (pendingScore === next) pendingScore = null;
+    showScoreStatus('Scores shared');
+  } catch {
+    retry = true;
+    showScoreStatus('Scores saved here · will retry');
+  } finally {
+    scoreSending = false;
+    if (pendingScore) scheduleScore(retry ? 5000 : 80);
+  }
+}
+
+function savedScoreRoom() {
+  try {
+    const room = JSON.parse(localStorage.getItem(scoreStorageKey));
+    return room && [room.review, room.a, room.b].every(isScoreToken) ? room : null;
+  } catch {
+    return null;
+  }
+}
+
+function scoreLink(params) {
+  const url = new URL(location.href);
+  url.hash = new URLSearchParams(params).toString();
+  return url.href;
+}
+
+function shareLinks(room) {
+  const links = [
+    ['Team A', scoreLink({ team: 'a', join: room.a })],
+    ['Team B', scoreLink({ team: 'b', join: room.b })],
+    ['Teacher review', scoreLink({ review: room.review })],
+  ];
+  return `<p>Open each team’s link on its whiteboard. Keep the teacher review link for later.</p>
+    <div class="scoreLinks">${links.map(([label, href], i) => `<div class="scoreLink">
+      <label for="score-link-${i}">${label}</label>
+      <div><input id="score-link-${i}" class="input" readonly value="${ESC(href)}">
+        <button class="btn secondary small" type="button" data-score-copy="${i}" aria-label="Copy ${label} link">Copy link</button></div>
+    </div>`).join('')}</div>`;
+}
+
+function openTeacherScores(room = savedScoreRoom()) {
+  const review = reviewFromLink || room?.review;
+  const completeRoom = room?.review === review ? room : null;
+  scorePanelOpen = true;
+  scoreReadId = review;
+  clearInterval(scorePoll);
+  modal(`<h2>Teacher scores</h2>
+    ${review ? `${completeRoom ? shareLinks(completeRoom) : '<p>Review the two teams’ scores and mission progress.</p>'}
+      <div id="score-results" class="scoreResults"></div>
+      <p id="score-review-status" role="status">Loading scores…</p>`
+      : `<p>Create a session to get one link for each board. It shares points and mission progress only.</p>
+        <button type="button" class="btn primary" data-create-score-room>Create session</button>
+        <p id="score-review-status" role="status"></p>`}
+    <button class="btn ghost" data-modal="cancel">Close</button>`);
+  $('#modal').classList.add('scorePanel');
+  if (review) {
+    void refreshTeacherScores(review);
+    scorePoll = setInterval(() => void refreshTeacherScores(review), 4000);
+  }
+}
+
+function renderSharedScores(scores) {
+  return ['a', 'b'].map((id) => {
+    const snapshot = scores[id];
+    const title = 'Team ' + id.toUpperCase();
+    if (!snapshot) return `<section class="sumBox scoreTeam"><h3>${title}</h3><p>Waiting for scores</p></section>`;
+    const totalPoints = snapshot.points.reduce((sum, points) => sum + points, 0);
+    return `<section class="sumBox scoreTeam"><h3>${title}</h3><b>${totalPoints} / 600</b>
+      <p>${snapshot.completed} / 4 missions complete</p>
+      <ul>${MISSIONS.map((mission, i) => `<li><span>${mission.slug}</span>
+        <span>${snapshot.progress[i]} / ${questionCounts[i]} · ${snapshot.points[i]} pts</span></li>`).join('')}</ul>
+    </section>`;
+  }).join('');
+}
+
+async function refreshTeacherScores(review) {
+  if (scoreRequest === review) return;
+  scoreRequest = review;
+  try {
+    const scores = await scoreApi('iwb_read_score_room', { p_review: review });
+    if (!scorePanelOpen || scoreReadId !== review) return;
+    const status = $('#score-review-status');
+    if (scores) {
+      const cards = renderSharedScores(scores);
+      const results = $('#score-results');
+      if (results.innerHTML !== cards) results.innerHTML = cards;
+      if (status.textContent !== 'Scores update automatically while this panel is open.') {
+        status.textContent = 'Scores update automatically while this panel is open.';
+      }
+    } else {
+      clearInterval(scorePoll);
+      status.textContent = 'This score link has expired or is unavailable.';
+      if (!reviewFromLink) {
+        try { localStorage.removeItem(scoreStorageKey); } catch { /* A new session can still be opened. */ }
+        status.textContent += ' Reopen Teacher scores to create a new session.';
+      }
+    }
+  } catch {
+    if (scorePanelOpen && scoreReadId === review) $('#score-review-status').textContent = 'Could not load scores. Retrying…';
+  } finally {
+    if (scoreRequest === review) scoreRequest = null;
+  }
+}
+
+document.addEventListener('click', async (event) => {
+  const create = event.target.closest('[data-create-score-room]');
+  if (create) {
+    const status = $('#score-review-status');
+    create.disabled = true;
+    status.textContent = 'Creating links…';
+    try {
+      const room = await scoreApi('iwb_create_score_room');
+      try { localStorage.setItem(scoreStorageKey, JSON.stringify(room)); } catch { /* Links still work. */ }
+      if (scorePanelOpen && create.isConnected) openTeacherScores(room);
+    } catch {
+      if (status.isConnected) status.textContent = 'Could not create a session. Check the connection and try again.';
+      create.disabled = false;
+    }
+    return;
+  }
+  const copy = event.target.closest('[data-score-copy]');
+  if (copy) {
+    const field = $('#score-link-' + copy.dataset.scoreCopy);
+    try {
+      await navigator.clipboard.writeText(field.value);
+      toast('Link copied.');
+    } catch {
+      field.focus();
+      field.select();
+      toast('Copy the selected link.');
+    }
+  }
+});
+window.addEventListener('online', () => {
+  if (pendingScore) void flushScore();
+  if (scorePanelOpen && scoreReadId) void refreshTeacherScores(scoreReadId);
+});
+window.addEventListener('pagehide', () => { if (pendingScore) void flushScore(); });
+render();
+if (reviewFromLink && !linkedTeam) openTeacherScores();
+</script>
 </body>
 </html>
